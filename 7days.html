@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 名古屋 7 天 6 夜行程設計器</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --text: #1f2430;
+      --muted: #5d667a;
+      --accent: #e05a47;
+      --accent-soft: #fff1ef;
+      --border: #e5e8f0;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: rgba(246, 247, 251, 0.9);
+      border-bottom: 1px solid var(--border);
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 20px;
+    }
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.38rem;
+      letter-spacing: 0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      align-items: center;
+    }
+    button, .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    button:hover, .chip:hover { border-color: var(--accent); }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+    .btn-danger {
+      color: #b91c1c;
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+    main.wrap { padding-top: 24px; padding-bottom: 64px; }
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .stat-label { font-size: 0.82rem; color: var(--muted); }
+    .stat-val { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(31, 36, 48, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .day-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .card-title { margin: 0; font-size: 1.08rem; }
+    .stay {
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: #f8f9fc;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .route { font-size: 0.94rem; font-weight: 500; }
+    .tips {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: #333b4d;
+    }
+    .tips li::before {
+      content: "▸ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .hidden { display: none !important; }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      max-width: 520px;
+      width: calc(100% - 32px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+    }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    label { font-size: 0.88rem; font-weight: 600; }
+    input, textarea {
+      font: inherit;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 100%;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    @media print {
+      header, .card-actions { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top-row">
+        <div>
+          <h1>2026 名古屋 7 天 6 夜行程設計器</h1>
+          <div class="subtitle">資料來源：波比看世界 2026 名古屋自由行攻略（支援本地編輯、篩選、匯出 JSON 與列印）</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="toggleTipsBtn">隱藏重點提醒</button>
+          <button id="printBtn">列印 / 存成 PDF</button>
+          <button id="exportBtn">匯出 JSON</button>
+          <button id="resetBtn" class="btn-danger">重置預設</button>
+        </div>
+      </div>
+      <div class="toolbar" id="filterBar"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="summary-strip" aria-label="行程總覽">
+      <div class="stat-card">
+        <div class="stat-label">建議天數</div>
+        <div class="stat-val">7 天 6 夜（市區精華）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">單人預算參考</div>
+        <div class="stat-val">NT$ 38,000～42,000</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">住宿配置</div>
+        <div class="stat-val">名古屋車站 4 晚 ＋ 榮 2 晚</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">退稅新制提醒</div>
+        <div class="stat-val">2026/11/1 起先付後退</div>
+      </div>
+    </section>
+
+    <div class="grid" id="itineraryGrid"></div>
+  </main>
+
+  <dialog id="editModal">
+    <form method="dialog" id="editForm">
+      <h3 style="margin-top:0;">編輯行程卡片</h3>
+      <input type="hidden" id="editIndex" />
+      <div class="field">
+        <label>天數標籤</label>
+        <input id="editDay" required />
+      </div>
+      <div class="field">
+        <label>標題</label>
+        <input id="editTitle" required />
+      </div>
+      <div class="field">
+        <label>路線（可用 ➝ 分隔）</label>
+        <input id="editRoute" required />
+      </div>
+      <div class="field">
+        <label>住宿</label>
+        <input id="editStay" />
+      </div>
+      <div class="field">
+        <label>重點提醒（每行一條）</label>
+        <textarea id="editTips"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="cancelModal">取消</button>
+        <button type="submit" class="btn-primary">儲存變更</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const STORAGE_KEY = "nagoya_2026_7days_v1";
+    const DEFAULT_DATA = [
+      {
+        day: "Day 1",
+        title: "直達名古屋車站",
+        route: "μ-SKY 往名古屋車站 ➝ Piyorin 小雞蛋糕、麵家獅子丸 ➝ Bic Camera 名古屋站西店",
+        stay: "大和 ROYNET 飯店名古屋太閤通",
+        tips: [
+          "名古屋車站再開發施工中，動線常變動，建議多留時間。",
+          "小雞蛋糕建議先預約自取；Bic Camera 搭配優惠券與退稅（2026/11/1 起先付後退）。"
+        ]
+      },
+      {
+        day: "Day 2",
+        title: "吉卜力公園一日遊",
+        route: "吉卜力公園 ➝ 飛驒牛一頭家 馬喰一代",
+        stay: "大和 ROYNET 飯店名古屋太閤通",
+        tips: [
+          "全預約制，每月 10 日 14:00（JST）開放 2 個月後場次。",
+          "吉卜力大倉庫可評估較晚場次；馬喰一代建議提前預約。"
+        ]
+      },
+      {
+        day: "Day 3",
+        title: "樂高樂園一日遊",
+        route: "樂高樂園 ➝ 名古屋寬烏龍 驛釜棊子麵 ➝ Sky Promenade 展望台 ➝ 世界的山將",
+        stay: "大和 ROYNET 飯店名古屋太閤通",
+        tips: [
+          "門票與展望台建議提前線上購票。",
+          "可順遊一旁的 SEA LIFE 水族館或評估同行者年齡對設施的接受度。"
+        ]
+      },
+      {
+        day: "Day 4",
+        title: "熱田神宮＆豐田產業技術紀念館",
+        route: "熱田神宮 ➝ 熱田蓬萊軒鰻魚飯 ➝ 白鳥庭園 ➝ 豐田產業技術紀念館 ➝ 鳥開總本家",
+        stay: "大和 ROYNET 飯店名古屋太閤通",
+        tips: [
+          "熱田蓬萊軒建議先拿號碼牌再逛神宮。",
+          "親子若偏愛互動體驗，可評估將白鳥庭園替換為名古屋市科學館。"
+        ]
+      },
+      {
+        day: "Day 5",
+        title: "名古屋城、大須商店街一日遊",
+        route: "喫茶 Riyon ➝ 名古屋城 ➝ 台灣料理 味仙 ➝ 大須商店街 ➝ HARBS 榮本店 ➝ 矢場味噌豬排",
+        stay: "Vessel Inn 榮站前",
+        tips: [
+          "名古屋城天守閣整修中無法入內，重點放在本丸御殿與金鯱橫丁。",
+          "喫茶 Riyon 平日吸菸規範需留意；此晚可依需求換宿至榮商圈。"
+        ]
+      },
+      {
+        day: "Day 6",
+        title: "名古屋港水族館、電視塔＆榮商圈一日遊",
+        route: "名古屋港水族館 ➝ 磁浮鐵道館 ➝ 中部電力 MIRAI TOWER ➝ 綠洲21 ➝ 山本屋總本家 ➝ 唐吉訶德 榮本店",
+        stay: "Vessel Inn 榮站前",
+        tips: [
+          "水族館到磁浮鐵道館轉車較花時間，時間緊可評估計程車。",
+          "唐吉訶德搭配優惠券與退稅規則試算折扣。"
+        ]
+      },
+      {
+        day: "Day 7",
+        title: "中部國際機場最後血拼",
+        route: "Komeda's Coffee ➝ 蝦仙貝之里蝦餅 ➝ 波音博物館 FLIGHT OF DREAMS ➝ 搭機回台",
+        stay: "賦歸（晚班機可評估加碼柳橋中央市場）",
+        tips: [
+          "依航班時間調整最後採買節奏，預留退稅與安檢緩衝。",
+          "波音博物館適合親子在登機前放電。"
+        ]
+      }
+    ];
+
+    let data = loadData();
+    let activeFilter = "ALL";
+    let showTips = true;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : structuredClone(DEFAULT_DATA);
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById("filterBar");
+      const filters = ["ALL", ...data.map(d => d.day)];
+      bar.innerHTML = filters.map(f => `
+        <button class="chip ${activeFilter === f ? "active" : ""}" data-filter="${f}">
+          ${f === "ALL" ? "全部 7 天" : f}
+        </button>
+      `).join("");
+      bar.querySelectorAll(".chip").forEach(btn => {
+        btn.onclick = () => {
+          activeFilter = btn.dataset.filter;
+          render();
+        };
+      });
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("itineraryGrid");
+      grid.innerHTML = data.map((item, idx) => {
+        const hidden = activeFilter !== "ALL" && activeFilter !== item.day ? "hidden" : "";
+        const tipsHtml = item.tips.map(t => `<li>${escapeHtml(t)}</li>`).join("");
+        return `
+          <article class="card ${hidden}">
+            <div>
+              <span class="day-badge">${escapeHtml(item.day)}</span>
+              <h2 class="card-title">${escapeHtml(item.title)}</h2>
+            </div>
+            <div class="route">📍 ${escapeHtml(item.route)}</div>
+            <div class="stay">🏨 ${escapeHtml(item.stay || "未填寫住宿")}</div>
+            <ul class="tips ${showTips ? "" : "hidden"}">${tipsHtml}</ul>
+            <div class="card-actions">
+              <button data-edit="${idx}">編輯此天</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-edit]").forEach(btn => {
+        btn.onclick = () => openModal(Number(btn.dataset.edit));
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    const modal = document.getElementById("editModal");
+    function openModal(idx) {
+      const item = data[idx];
+      document.getElementById("editIndex").value = idx;
+      document.getElementById("editDay").value = item.day;
+      document.getElementById("editTitle").value = item.title;
+      document.getElementById("editRoute").value = item.route;
+      document.getElementById("editStay").value = item.stay;
+      document.getElementById("editTips").value = item.tips.join("\n");
+      modal.showModal();
+    }
+
+    document.getElementById("cancelModal").onclick = () => modal.close();
+    document.getElementById("editForm").onsubmit = (e) => {
+      e.preventDefault();
+      const idx = Number(document.getElementById("editIndex").value);
+      data[idx] = {
+        day: document.getElementById("editDay").value.trim(),
+        title: document.getElementById("editTitle").value.trim(),
+        route: document.getElementById("editRoute").value.trim(),
+        stay: document.getElementById("editStay").value.trim(),
+        tips: document.getElementById("editTips").value
+          .split("\n")
+          .map(s => s.trim())
+          .filter(Boolean)
+      };
+      saveData();
+      modal.close();
+      render();
+    };
+
+    document.getElementById("toggleTipsBtn").onclick = (e) => {
+      showTips = !showTips;
+      e.target.textContent = showTips ? "隱藏重點提醒" : "顯示重點提醒";
+      renderCards();
+    };
+
+    document.getElementById("printBtn").onclick = () => window.print();
+
+    document.getElementById("exportBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "nagoya-2026-7days.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    document.getElementById("resetBtn").onclick = () => {
+      if (confirm("確定要還原成預設的 7 天行程嗎？")) {
+        data = structuredClone(DEFAULT_DATA);
+        activeFilter = "ALL";
+        saveData();
+        render();
+      }
+    };
+
+    function render() {
+      renderFilters();
+      renderCards();
+    }
+    render();
+  </script>
+</body>
+</html>
