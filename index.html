@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 名古屋 7 天 6 夜行程設計器</title>
+  <title>2027 名古屋 7 天 6 夜</title>
   <style>
     body { font-family: -apple-system, "Noto Sans TC", sans-serif; background: #f6f7fb; color: #1f2430; margin: 0; padding: 20px; }
     .wrap { max-width: 1080px; margin: 0 auto; }
-    header { background: #fff; border: 1px solid #e5e8f0; border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; }
+    .sticky-top { position: sticky; top: 0; z-index: 50; background: #f6f7fb; padding-top: 4px; padding-bottom: 12px; }
+    header { background: #fff; border: 1px solid #e5e8f0; border-radius: 16px; padding: 18px 20px; margin-bottom: 10px; }
     h1 { margin: 0 0 6px; font-size: 1.35rem; }
     a { color: #e05a47; font-weight: 600; text-decoration: none; }
     a:hover { text-decoration: underline; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .chip { border: 1px solid #e5e8f0; background: #fff; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+    .chip { border: 1px solid #e5e8f0; background: #fff; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-weight: 700; }
     .chip.active { background: #e05a47; color: #fff; border-color: #e05a47; }
-    .hotel { background: #fff; border: 1px solid #e5e8f0; border-radius: 14px; padding: 12px 16px; margin-bottom: 18px; }
+    .hotel { background: #fff; border: 1px solid #e5e8f0; border-radius: 14px; padding: 12px 16px; box-shadow: 0 4px 12px rgba(31, 36, 48, 0.06); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
     .card { background: #fff; border: 1px solid #e5e8f0; border-radius: 16px; padding: 18px; }
     .badge { display: inline-block; background: #fff1ef; color: #e05a47; font-weight: 700; padding: 2px 10px; border-radius: 999px; font-size: 0.85rem; }
@@ -22,19 +23,23 @@
     .stay { background: #f8f9fc; padding: 8px 10px; border-radius: 10px; color: #5d667a; font-size: 0.9rem; }
     ul { list-style: none; margin: 10px 0 0; padding-left: 0; font-size: 0.9rem; color: #333b4d; }
     ul li::before { content: "▸ "; color: #e05a47; font-weight: 700; }
+    .higashiyama-yellow { color: #f5b700; font-weight: 700; }
+    .meitetsu-red { color: #e02424; font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <h1>2026 名古屋 7 天 6 夜行程設計器</h1>
-      <div>資料來源：<a href="https://bobbytravel.tw/nagoya-travel/#day-1" target="_blank" rel="noopener noreferrer">波比看世界｜【2026名古屋自由行】4～7天完整行程表</a></div>
-      <div class="toolbar" id="filters"></div>
-    </header>
+    <div class="sticky-top">
+      <header>
+        <h1>2027 名古屋 7 天 6 夜</h1>
+        <div>資料來源：<a href="https://bobbytravel.tw/nagoya-travel/#day-1" target="_blank" rel="noopener noreferrer">波比看世界｜【2026名古屋自由行】4～7天完整行程表</a></div>
+        <div class="toolbar" id="filters"></div>
+      </header>
 
-    <div class="hotel">
-      🏨 飯店位置( Google Maps)：
-      <a href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E9%90%B5%E6%97%85%E9%A4%A8+%E5%90%8D%E5%8F%A4%E5%B1%8B%E8%BB%8A%E7%AB%99%E6%96%B0%E5%B9%B9%E7%B7%9A%E5%8F%A3" target="_blank" rel="noopener noreferrer">名鐵旅館 名古屋車站新幹線口 ↗</a>
+      <div class="hotel">
+        🏨 飯店位置( Google Maps)：
+        <a href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E9%90%B5%E6%97%85%E9%A4%A8+%E5%90%8D%E5%8F%A4%E5%B1%8B%E8%BB%8A%E7%AB%99%E6%96%B0%E5%B9%B9%E7%B7%9A%E5%8F%A3" target="_blank" rel="noopener noreferrer">名鐵旅館 名古屋車站新幹線口 ↗</a>
+      </div>
     </div>
 
     <div class="grid" id="grid"></div>
@@ -61,34 +66,56 @@
         title: "吉卜力公園一日遊",
         route: "吉卜力公園 ➝ 飛驒牛一頭家 馬喰一代",
         stay: "名古屋車站（名鐵旅館 名古屋車站新幹線口）",
-        tips: ["全預約制，每月 10 日 14:00（JST）開放 2 個月後場次。"]
+        tips: [
+          "全預約制，每月 10 日 14:00（JST）開放 2 個月後場次。",
+          '吉卜力公園：<a href="https://share.google/hX0TAPIbkKHr8DeHV" target="_blank" rel="noopener noreferrer">吉卜力</a>',
+          "吉卜力搭車方式：地鐵+Linimo磁浮列車",
+          "「名古屋站H08」 →「藤が丘站H22」搭乘名古屋市營地鐵東山線（往「藤が丘」方向）至終點站。",
+          "「藤が丘站」出站轉乘 Linimo磁浮列車",
+          "依指標轉乘愛知高速交通東部丘陵線（Linimo）（往「八草」方向），全程刷 IC 卡感應出站再進站即可。",
+          '地鐵東山線代表色：<span class="higashiyama-yellow">黃色</span> 名古屋站為 H08、榮站為 H10、藤が丘站為 H22。'
+        ]
       },
       {
         day: "Day 3",
         title: "樂高樂園一日遊",
-        route: "樂高樂園 ➝ 名古屋寬烏龍 驛釜棊子麵 ➝ Sky Promenade 展望台 ➝ 世界的山將",
+        route: "白川鄉合掌村巴士一日遊 ➝ Sky Promenade 展望台 ➝ 1 ➝ 1",
         stay: "名古屋車站（名鐵旅館 名古屋車站新幹線口）",
-        tips: ["門票與展望台建議提前線上購票。"]
+        tips: [
+          "白川鄉合掌村巴士一日遊：KLOOK",
+          'Sky Promenade 展望台 ：<a href="https://www.klook.com/zh-TW/activity/85457-outdoor-observatory-sky-promenade-ticket/?aid=417" target="_blank" rel="noopener noreferrer">購票</a>、<a href="https://maps.app.goo.gl/Fx9N2uVu6DgDpsZW6" target="_blank" rel="noopener noreferrer">GoogleMaps</a>'
+        ]
       },
       {
         day: "Day 4",
         title: "熱田神宮＆豐田產業技術紀念館",
-        route: "熱田神宮 ➝ 熱田蓬萊軒鰻魚飯 ➝ 白鳥庭園 ➝ 豐田產業技術紀念館 ➝ 鳥開總本家",
+        route: "熱田神宮 ➝ 熱田蓬萊軒鰻魚飯 ➝ 豐田產業技術紀念館 ➝ 鳥開總本家",
         stay: "名古屋車站（名鐵旅館 名古屋車站新幹線口）",
-        tips: ["熱田蓬萊軒建議先拿號碼牌再逛神宮。"]
+        tips: [
+          '熱田神宮搭乘方式：<a href="https://maps.app.goo.gl/iBdeCPA6VzENo9Aa7" target="_blank" rel="noopener noreferrer">GoogleMaps</a>',
+          '從「名鐵名古屋站」搭「名古屋本線：<span class="meitetsu-red">紅色</span>」到「神宮前站NH33」只要 6 分鐘，經 2 站',
+          "往 常滑／太田川／内海／河和：常滑線／河和線方向。",
+          "抵達「神宮前站」後依指標出站，步行約 3 分鐘即可抵達東門。",
+          '熱田蓬萊軒：<a href="https://maps.app.goo.gl/bDhZCpNgnAJpVvtL9" target="_blank" rel="noopener noreferrer">GoogleMpas</a>、<a href="https://bobbytravel.tw/houraiken/" target="_blank" rel="noopener noreferrer">鰻魚飯介紹</a>',
+          "建議先拿號碼牌再逛神宮，建議10:30前抵達，店門口常有排隊。",
+          '豐田產業技術紀念館：<a href="https://maps.app.goo.gl/zFA1rK1GawS3w3fz9" target="_blank" rel="noopener noreferrer">GoogleMaps</a>、<a href="https://bobbytravel.tw/toyota-museum/" target="_blank" rel="noopener noreferrer">紀念館介紹</a>',
+          "「神宮前站NH33」坐回「名古屋線」轉乘往北／西，經 1 站「榮生站H10」",
+          '鳥開總本家：<a href="https://maps.app.goo.gl/76ChzhFB9AmmvPFy9" target="_blank" rel="noopener noreferrer">GoogleMaps</a>、<a href="https://bobbytravel.tw/tori-kai/" target="_blank" rel="noopener noreferrer">本家介紹</a>',
+          "位於ESCA地下街"
+        ]
       },
       {
         day: "Day 5",
         title: "名古屋城、大須商店街一日遊",
         route: "喫茶 Riyon ➝ 名古屋城 ➝ 台灣料理 味仙 ➝ 大須商店街 ➝ HARBS 榮本店 ➝ 矢場味噌豬排",
-        stay: "Vessel Inn 榮站前",
+        stay: "名古屋車站（名鐵旅館 名古屋車站新幹線口）",
         tips: ["名古屋城天守閣整修中，重點放在本丸御殿與金鯱橫丁。"]
       },
       {
         day: "Day 6",
         title: "名古屋港水族館、電視塔＆榮商圈一日遊",
         route: "名古屋港水族館 ➝ 磁浮鐵道館 ➝ 中部電力 MIRAI TOWER ➝ 綠洲21 ➝ 山本屋總本家 ➝ 唐吉訶德 榮本店",
-        stay: "Vessel Inn 榮站前",
+        stay: "名古屋車站（名鐵旅館 名古屋車站新幹線口）",
         tips: ["水族館到磁浮鐵道館轉車較花時間。"]
       },
       {
