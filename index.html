@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 名古屋 7 天 6 夜行程設計器</title>
+  <style>
+    body { font-family: -apple-system, "Noto Sans TC", sans-serif; background: #f6f7fb; color: #1f2430; margin: 0; padding: 20px; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    header { background: #fff; border: 1px solid #e5e8f0; border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; }
+    h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    a { color: #e05a47; font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip { border: 1px solid #e5e8f0; background: #fff; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+    .chip.active { background: #e05a47; color: #fff; border-color: #e05a47; }
+    .hotel { background: #fff; border: 1px solid #e5e8f0; border-radius: 14px; padding: 12px 16px; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .card { background: #fff; border: 1px solid #e5e8f0; border-radius: 16px; padding: 18px; }
+    .badge { display: inline-block; background: #fff1ef; color: #e05a47; font-weight: 700; padding: 2px 10px; border-radius: 999px; font-size: 0.85rem; }
+    .route { margin: 10px 0; font-weight: 500; }
+    .stay { background: #f8f9fc; padding: 8px 10px; border-radius: 10px; color: #5d667a; font-size: 0.9rem; }
+    ul { list-style: none; margin: 10px 0 0; padding-left: 0; font-size: 0.9rem; color: #333b4d; }
+    ul li::before { content: "▸ "; color: #e05a47; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>2026 名古屋 7 天 6 夜行程設計器</h1>
+      <div>資料來源：<a href="https://bobbytravel.tw/nagoya-travel/#day-1" target="_blank" rel="noopener noreferrer">波比看世界｜【2026名古屋自由行】4～7天完整行程表</a></div>
+      <div class="toolbar" id="filters"></div>
+    </header>
+
+    <div class="hotel">
+      🏨 飯店位置( Google Maps)：
+      <a href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E9%90%B5%E6%97%85%E9%A4%A8+%E5%90%8D%E5%8F%A4%E5%B1%8B%E8%BB%8A%E7%AB%99%E6%96%B0%E5%B9%B9%E7%B7%9A%E5%8F%A3" target="_blank" rel="noopener noreferrer">名鐵旅館 名古屋車站新幹線口 ↗</a>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <script>
+    const DAYS = [
+      {
+        day: "Day 1",
+        title: "直達名古屋車站",
+        route: "μ-SKY 往名古屋車站 ➝ Piyorin 小雞蛋糕、麵家獅子丸 ➝ Bic Camera 名古屋站西店",
+        stay: "名古屋車站（名鐵旅館 名古屋車站新幹線口）",
+        tips: [
+          'μ-SKY 搭乘方式與購票教學：<a href="https://lazyjapan.com/regions/nagoya/transport/airport/main/" target="_blank" rel="noopener noreferrer">懶人遊日本機場交通攻略</a>',
+          'KLOOK 購票 ： <a href="https://www.klook.com/zh-TW/activity/15411-central-japan-international-airport-nagoya/?aid=417&utm_medium=affiliate-alwayson&utm_source=non-network&utm_campaign=417&utm_term=" target="_blank" rel="noopener noreferrer">KLOOK</a>',
+          "名古屋車站再開發施工中，動線常變動，建議多留時間。",
+          '小雞蛋糕預約教學：<a href="https://bobbytravel.tw/piyorin-cake/#%E5%B0%8F%E9%9B%9E%E8%9B%8B%E7%B3%95%E9%A0%90%E7%B4%84" target="_blank" rel="noopener noreferrer">預約教學免排隊</a>',
+          '麵家獅子丸：<a href="https://bobbytravel.tw/menya-hanzo/" target="_blank" rel="noopener noreferrer">介紹、</a> <a href="https://www.google.com/maps/place/%E9%BA%B5%E5%AE%B6+%E7%8D%85%E5%AD%90%E4%B8%B8/@35.1744608,136.8793602,16z/data=!3m1!4b1!4m6!3m5!1s0x600376e9472861b5:0x3320316509b4a8c9!8m2!3d35.1744608!4d136.8793602!16s%2Fg%2F11cp5qwv23?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">GoogleMaps</a>',
+          '<a href="https://share.google/8uewEFH7oWpIUcrJO" target="_blank" rel="noopener noreferrer">Bic Camera 名古屋站西店</a>'
+        ]
+      },
+      {
+        day: "Day 2",
+        title: "吉卜力公園一日遊",
+        route: "吉卜力公園 ➝ 飛驒牛一頭家 馬喰一代",
+        stay: "名古屋車站（名鐵旅館 名古屋車站新幹線口）",
+        tips: ["全預約制，每月 10 日 14:00（JST）開放 2 個月後場次。"]
+      },
+      {
+        day: "Day 3",
+        title: "樂高樂園一日遊",
+        route: "樂高樂園 ➝ 名古屋寬烏龍 驛釜棊子麵 ➝ Sky Promenade 展望台 ➝ 世界的山將",
+        stay: "名古屋車站（名鐵旅館 名古屋車站新幹線口）",
+        tips: ["門票與展望台建議提前線上購票。"]
+      },
+      {
+        day: "Day 4",
+        title: "熱田神宮＆豐田產業技術紀念館",
+        route: "熱田神宮 ➝ 熱田蓬萊軒鰻魚飯 ➝ 白鳥庭園 ➝ 豐田產業技術紀念館 ➝ 鳥開總本家",
+        stay: "名古屋車站（名鐵旅館 名古屋車站新幹線口）",
+        tips: ["熱田蓬萊軒建議先拿號碼牌再逛神宮。"]
+      },
+      {
+        day: "Day 5",
+        title: "名古屋城、大須商店街一日遊",
+        route: "喫茶 Riyon ➝ 名古屋城 ➝ 台灣料理 味仙 ➝ 大須商店街 ➝ HARBS 榮本店 ➝ 矢場味噌豬排",
+        stay: "Vessel Inn 榮站前",
+        tips: ["名古屋城天守閣整修中，重點放在本丸御殿與金鯱橫丁。"]
+      },
+      {
+        day: "Day 6",
+        title: "名古屋港水族館、電視塔＆榮商圈一日遊",
+        route: "名古屋港水族館 ➝ 磁浮鐵道館 ➝ 中部電力 MIRAI TOWER ➝ 綠洲21 ➝ 山本屋總本家 ➝ 唐吉訶德 榮本店",
+        stay: "Vessel Inn 榮站前",
+        tips: ["水族館到磁浮鐵道館轉車較花時間。"]
+      },
+      {
+        day: "Day 7",
+        title: "中部國際機場最後血拼",
+        route: "Komeda's Coffee ➝ 蝦仙貝之里蝦餅 ➝ 波音博物館 FLIGHT OF DREAMS ➝ 搭機回台",
+        stay: "賦歸",
+        tips: ["依航班時間預留退稅與安檢緩衝。"]
+      }
+    ];
+    let active = "ALL";
+    function render() {
+      const filters = document.getElementById("filters");
+      filters.innerHTML = ["ALL", ...DAYS.map(d => d.day)].map(f =>
+        `<button class="chip ${active === f ? "active" : ""}" onclick="active='${f}';render();">${f === "ALL" ? "全部 7 天" : f}</button>`
+      ).join("");
+      const grid = document.getElementById("grid");
+      grid.innerHTML = DAYS.filter(d => active === "ALL" || d.day === active).map(d => `
+        <article class="card">
+          <span class="badge">${d.day}</span>
+          <h2 style="margin:8px 0 4px;font-size:1.08rem;">${d.title}</h2>
+          <div class="route">📍 ${d.route}</div>
+          <div class="stay">🏨 ${d.stay}</div>
+          <ul>${d.tips.map(t => `<li>${t}</li>`).join("")}</ul>
+        </article>
+      `).join("");
+    }
+    render();
+  </script>
+</body>
+</html>
