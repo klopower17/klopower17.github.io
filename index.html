@@ -18,10 +18,7 @@
     .hotel { background: #fff; border: 1px solid #e5e8f0; border-radius: 14px; padding: 12px 16px; box-shadow: 0 4px 12px rgba(31, 36, 48, 0.06); }
     .map-panel { display: none; background: #fff; border: 1px solid #e5e8f0; border-radius: 16px; padding: 16px; margin-bottom: 16px; }
     .map-panel.open { display: block; }
-    .map-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 0.9rem; color: #5d667a; }
-    .map-panel img { width: 100%; height: auto; display: none; border-radius: 10px; }
-    .map-panel img.loaded { display: block; }
-    .map-hint { padding: 28px 16px; text-align: center; background: #f8f9fc; border: 1px dashed #cbd3e3; border-radius: 12px; color: #5d667a; }
+    .map-panel img { width: 100%; height: auto; display: block; border-radius: 10px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
     .card { background: #fff; border: 1px solid #e5e8f0; border-radius: 16px; padding: 18px; }
     .badge { display: inline-block; background: #fff1ef; color: #e05a47; font-weight: 700; padding: 2px 10px; border-radius: 999px; font-size: 0.85rem; }
@@ -51,26 +48,13 @@
     </div>
 
     <section class="map-panel" id="mapPanel">
-      <div class="map-bar">
-        <strong>名古屋地鐵景點地圖</strong>
-        <label class="chip" style="cursor:pointer;">
-          選擇圖片檔
-          <input type="file" id="mapFileInput" accept="image/*" style="display:none;" onchange="handleMapFile(event)" />
-        </label>
-      </div>
-      <div class="map-hint" id="mapHint">
-        目前無法直接讀取 <code>20261208095608_0_6b610f.webp</code>。請將該圖檔放在同資料夾，或點右上角「選擇圖片檔」載入。
-      </div>
-      <img id="mapImg" alt="名古屋地鐵景點地圖" />
+      <img id="mapImg" src="20261208095608_0_6b610f.webp" alt="名古屋地鐵景點地圖" />
     </section>
 
     <div class="grid" id="grid"></div>
   </div>
 
   <script>
-    // 指向同目錄下的圖片檔名（若為跨網域或單檔使用，也可改填網址或 Base64）
-    const SUBWAY_MAP_SRC = "20261208095608_0_6b610f.webp";
-
     const DAYS = [
       {
         day: "Day 1",
@@ -160,40 +144,9 @@
     let active = "ALL";
     let showMap = false;
 
-    function applyMapSrc(src) {
-      const img = document.getElementById("mapImg");
-      const hint = document.getElementById("mapHint");
-      if (!src) {
-        img.classList.remove("loaded");
-        hint.style.display = "block";
-        return;
-      }
-      img.onload = () => {
-        img.classList.add("loaded");
-        hint.style.display = "none";
-      };
-      img.onerror = () => {
-        img.classList.remove("loaded");
-        hint.style.display = "block";
-      };
-      img.src = src;
-    }
-
-    function handleMapFile(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => applyMapSrc(reader.result);
-      reader.readAsDataURL(file);
-    }
-
     function toggleMap() {
       showMap = !showMap;
-      const panel = document.getElementById("mapPanel");
-      panel.classList.toggle("open", showMap);
-      if (showMap && SUBWAY_MAP_SRC && !document.getElementById("mapImg").getAttribute("src")) {
-        applyMapSrc(SUBWAY_MAP_SRC);
-      }
+      document.getElementById("mapPanel").classList.toggle("open", showMap);
       render();
     }
 
