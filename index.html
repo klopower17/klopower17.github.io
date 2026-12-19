@@ -26,10 +26,13 @@
     .stay { background: #f8f9fc; padding: 8px 10px; border-radius: 10px; color: #5d667a; font-size: 0.9rem; }
     ul { list-style: none; margin: 10px 0 0; padding-left: 0; font-size: 0.9rem; color: #333b4d; }
     ul li::before { content: "▸ "; color: #e05a47; font-weight: 700; }
+    .tip-box { background: #f3f6fb; border: 1px solid #e2e8f2; border-radius: 12px; padding: 10px 12px; margin: 6px 0 10px; }
+    .tip-box ul { margin: 0; }
     .higashiyama-yellow { color: #f5b700; font-weight: 700; }
     .meitetsu-red { color: #e02424; font-weight: 700; }
     .meijo-purple { color: #7c3aed; font-weight: 700; }
     .sakuradori-red { color: #e02424; font-weight: 700; }
+    .tsurumai-blue { color: #0284c7; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -60,77 +63,147 @@
         day: "Day 1",
         title: "直達名古屋車站",
         route: "μ-SKY 往名古屋車站 ➝ Piyorin 小雞蛋糕、麵家獅子丸 ➝ Bic Camera 名古屋站西店",
-        stay: "名古屋車站（名鐵旅館 名古屋車站新幹線口）",
+        stay: "",
         tips: [
-          'μ-SKY 搭乘方式與購票教學：<a href="https://lazyjapan.com/regions/nagoya/transport/airport/main/" target="_blank" rel="noopener noreferrer">懶人遊日本機場交通攻略</a>',
-          'KLOOK 購票 ： <a href="https://www.klook.com/zh-TW/activity/15411-central-japan-international-airport-nagoya/?aid=417&utm_medium=affiliate-alwayson&utm_source=non-network&utm_campaign=417&utm_term=" target="_blank" rel="noopener noreferrer">KLOOK</a>',
-          "名古屋車站再開發施工中，動線常變動，建議多留時間。",
-          '小雞蛋糕預約教學：<a href="https://bobbytravel.tw/piyorin-cake/#%E5%B0%8F%E9%9B%9E%E8%9B%8B%E7%B3%95%E9%A0%90%E7%B4%84" target="_blank" rel="noopener noreferrer">預約教學免排隊</a>',
-          '麵家獅子丸：<a href="https://bobbytravel.tw/menya-hanzo/" target="_blank" rel="noopener noreferrer">介紹、</a> <a href="https://www.google.com/maps/place/%E9%BA%B5%E5%AE%B6+%E7%8D%85%E5%AD%90%E4%B8%B8/@35.1744608,136.8793602,16z/data=!3m1!4b1!4m6!3m5!1s0x600376e9472861b5:0x3320316509b4a8c9!8m2!3d35.1744608!4d136.8793602!16s%2Fg%2F11cp5qwv23?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">GoogleMaps</a>',
-          '<a href="https://share.google/8uewEFH7oWpIUcrJO" target="_blank" rel="noopener noreferrer">Bic Camera 名古屋站西店</a>'
+          {
+            box: [
+              'μ-SKY 搭乘方式與購票教學：<a href="https://lazyjapan.com/regions/nagoya/transport/airport/main/" target="_blank" rel="noopener noreferrer">懶人遊日本機場交通攻略</a>',
+              'μ-SKY購票：<a href="https://www.klook.com/zh-TW/activity/15411-central-japan-international-airport-nagoya/?aid=417&utm_medium=affiliate-alwayson&utm_source=non-network&utm_campaign=417&utm_term=" target="_blank" rel="noopener noreferrer">KLOOK</a>',
+              "名古屋車站再開發施工中，動線常變動，建議多留時間。"
+            ]
+          },
+          {
+            box: [
+              '小雞蛋糕預約教學：<a href="https://bobbytravel.tw/piyorin-cake/#%E5%B0%8F%E9%9B%9E%E8%9B%8B%E7%B3%95%E9%A0%90%E7%B4%84" target="_blank" rel="noopener noreferrer">預約教學免排隊</a>'
+            ]
+          },
+          {
+            box: [
+              '麵家獅子丸：<a href="https://bobbytravel.tw/menya-hanzo/" target="_blank" rel="noopener noreferrer">介紹、</a><a href="https://www.google.com/maps/place/%E9%BA%B5%E5%AE%B6+%E7%8D%85%E5%AD%90%E4%B8%B8/@35.1744608,136.8793602,16z/data=!3m1!4b1!4m6!3m5!1s0x600376e9472861b5:0x3320316509b4a8c9!8m2!3d35.1744608!4d136.8793602!16s%2Fg%2F11cp5qwv23?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">GoogleMaps</a>'
+            ]
+          },
+          {
+            box: [
+              '<a href="https://share.google/8uewEFH7oWpIUcrJO" target="_blank" rel="noopener noreferrer">Bic Camera 名古屋站西店</a>'
+            ]
+          }
         ]
       },
       {
         day: "Day 2",
         title: "吉卜力公園一日遊",
         route: "吉卜力公園 ➝ 飛驒牛一頭家 馬喰一代",
-        stay: "名古屋車站（名鐵旅館 名古屋車站新幹線口）",
+        stay: "",
         tips: [
-          "全預約制，每月 10 日 14:00（JST）開放 2 個月後場次。",
-          '吉卜力公園：<a href="https://share.google/hX0TAPIbkKHr8DeHV" target="_blank" rel="noopener noreferrer">吉卜力</a>',
-          "吉卜力搭車方式：地鐵+Linimo磁浮列車",
-          "「名古屋站H08」 →「藤が丘站H22」搭乘名古屋市營地鐵東山線（往「藤が丘」方向）至終點站。",
-          "「藤が丘站」出站轉乘 Linimo磁浮列車",
-          "依指標轉乘愛知高速交通東部丘陵線（Linimo）（往「八草」方向），全程刷 IC 卡感應出站再進站即可。",
-          '地鐵東山線代表色：<span class="higashiyama-yellow">黃色</span> 名古屋站為 H08、榮站為 H10、藤が丘站為 H22。'
+          {
+            box: [
+              "全預約制，每月 10 日 14:00（JST）開放 2 個月後場次。",
+              '吉卜力公園：<a href="https://share.google/hX0TAPIbkKHr8DeHV" target="_blank" rel="noopener noreferrer">吉卜力</a>',
+              "吉卜力搭車方式：地鐵+Linimo磁浮列車",
+              '「東山線：<span class="higashiyama-yellow">黃色</span>H」',
+              "「名古屋站H08」 →「藤が丘站H22」搭乘名古屋市營地鐵東山線（往「藤が丘」方向）至終點站。",
+              "「藤が丘站H22」出站轉乘「藤が丘站L01」",
+              "「愛・地球博記念公園站L07」出站口， 2 號出口。",
+              "依指標轉乘愛知高速交通東部丘陵線（Linimo）往「八草（Yakusa）方向，全程刷 IC 卡感應出站再進站即可。"
+            ]
+          },
+          {
+            box: [
+              '飛驒牛一頭家 馬喰一代：<a href="https://bobbytravel.tw/bakuroichidai/" target="_blank" rel="noopener noreferrer">餐廳介紹</a>、<a href="https://maps.app.goo.gl/4STdfnWNU4Zio6qK7" target="_blank" rel="noopener noreferrer">GoogleMaps</a>、<a href="https://gurunavi.com/zh-hant/n104403/rst/?__ngt__=TT1863bab4b00bac1e4ae48f1T6vWZy7KJexotT-T_N0yg" target="_blank" rel="noopener noreferrer">中文訂位系統</a>'
+            ]
+          }
         ]
       },
       {
         day: "Day 3",
         title: "樂高樂園一日遊",
         route: "白川鄉合掌村巴士一日遊 ➝ Sky Promenade 展望台 ➝ 1 ➝ 1",
-        stay: "名古屋車站（名鐵旅館 名古屋車站新幹線口）",
+        stay: "",
         tips: [
-          "白川鄉合掌村巴士一日遊：KLOOK",
-          'Sky Promenade 展望台 ：<a href="https://www.klook.com/zh-TW/activity/85457-outdoor-observatory-sky-promenade-ticket/?aid=417" target="_blank" rel="noopener noreferrer">購票</a>、<a href="https://maps.app.goo.gl/Fx9N2uVu6DgDpsZW6" target="_blank" rel="noopener noreferrer">GoogleMaps</a>'
+          {
+            box: [
+              "白川鄉合掌村巴士一日遊：KLOOK"
+            ]
+          },
+          {
+            box: [
+              'Sky Promenade 展望台 ：<a href="https://www.klook.com/zh-TW/activity/85457-outdoor-observatory-sky-promenade-ticket/?aid=417" target="_blank" rel="noopener noreferrer">購票</a>、<a href="https://maps.app.goo.gl/Fx9N2uVu6DgDpsZW6" target="_blank" rel="noopener noreferrer">GoogleMaps</a>'
+            ]
+          }
         ]
       },
       {
         day: "Day 4",
         title: "熱田神宮＆豐田產業技術紀念館",
         route: "熱田神宮 ➝ 熱田蓬萊軒鰻魚飯 ➝ 豐田產業技術紀念館 ➝ 鳥開總本家",
-        stay: "名古屋車站（名鐵旅館 名古屋車站新幹線口）",
+        stay: "",
         tips: [
-          '熱田神宮搭乘方式：<a href="https://maps.app.goo.gl/iBdeCPA6VzENo9Aa7" target="_blank" rel="noopener noreferrer">GoogleMaps</a>',
-          '從「名鐵名古屋站」搭「名古屋本線：<span class="meitetsu-red">紅色</span>」到「神宮前站NH33」只要 6 分鐘，經 2 站',
-          "往 常滑／太田川／内海／河和：常滑線／河和線方向。",
-          "抵達「神宮前站」後依指標出站，步行約 3 分鐘即可抵達東門。",
-          '熱田蓬萊軒：<a href="https://maps.app.goo.gl/bDhZCpNgnAJpVvtL9" target="_blank" rel="noopener noreferrer">GoogleMpas</a>、<a href="https://bobbytravel.tw/houraiken/" target="_blank" rel="noopener noreferrer">鰻魚飯介紹</a>',
-          "建議先拿號碼牌再逛神宮，建議10:30前抵達，店門口常有排隊。",
-          '豐田產業技術紀念館：<a href="https://maps.app.goo.gl/zFA1rK1GawS3w3fz9" target="_blank" rel="noopener noreferrer">GoogleMaps</a>、<a href="https://bobbytravel.tw/toyota-museum/" target="_blank" rel="noopener noreferrer">紀念館介紹</a>',
-          "「神宮前站NH33」坐回「名古屋線」轉乘往北／西，經 1 站「榮生站H10」",
-          '鳥開總本家：<a href="https://maps.app.goo.gl/76ChzhFB9AmmvPFy9" target="_blank" rel="noopener noreferrer">GoogleMaps</a>、<a href="https://bobbytravel.tw/tori-kai/" target="_blank" rel="noopener noreferrer">本家介紹</a>',
-          "位於ESCA地下街"
+          {
+            box: [
+              '熱田神宮搭乘方式：<a href="https://maps.app.goo.gl/iBdeCPA6VzENo9Aa7" target="_blank" rel="noopener noreferrer">GoogleMaps</a>',
+              '從「名鐵名古屋站」搭「名古屋本線：<span class="meitetsu-red">紅色</span>」到「神宮前站NH33」只要 6 分鐘，經 2 站',
+              "往 常滑／太田川／内海／河和：常滑線／河和線方向。",
+              "抵達「神宮前站」後依指標出站，步行約 3 分鐘即可抵達東門。"
+            ]
+          },
+          {
+            box: [
+              '熱田蓬萊軒：<a href="https://maps.app.goo.gl/bDhZCpNgnAJpVvtL9" target="_blank" rel="noopener noreferrer">GoogleMpas</a>、<a href="https://bobbytravel.tw/houraiken/" target="_blank" rel="noopener noreferrer">鰻魚飯介紹</a>',
+              "建議先拿號碼牌再逛神宮，建議10:30前抵達，店門口常有排隊。"
+            ]
+          },
+          {
+            box: [
+              '豐田產業技術紀念館：<a href="https://maps.app.goo.gl/zFA1rK1GawS3w3fz9" target="_blank" rel="noopener noreferrer">GoogleMaps</a>、<a href="https://bobbytravel.tw/toyota-museum/" target="_blank" rel="noopener noreferrer">紀念館介紹</a>',
+              "「神宮前站NH33」坐回「名古屋線」轉乘往北／西，經 1 站「榮生站H10」"
+            ]
+          },
+          {
+            box: [
+              '鳥開總本家：<a href="https://maps.app.goo.gl/76ChzhFB9AmmvPFy9" target="_blank" rel="noopener noreferrer">GoogleMaps</a>、<a href="https://bobbytravel.tw/tori-kai/" target="_blank" rel="noopener noreferrer">本家介紹</a>',
+              "位於ESCA地下街"
+            ]
+          }
         ]
       },
       {
         day: "Day 5",
         title: "名古屋城、大須商店街一日遊",
-        route: "名古屋城 ➝ 台灣料理 味仙 ➝ 大須商店街 ➝ HARBS 榮本店 ➝ 矢場味噌豬排",
-        stay: "名古屋車站（名鐵旅館 名古屋車站新幹線口）",
+        route: "名古屋城 ➝ 台灣料理 味仙 ➝ 大須商店街 ➝ 矢場味噌豬排",
+        stay: "",
         tips: [
-          '名古屋城：<a href="https://maps.app.goo.gl/PdXhEnjTVRNQjd3e7" target="_blank" rel="noopener noreferrer">GoogleMaps</a>',
-          "名古屋城天守閣整修中，重點放在本丸御殿與金鯱橫丁。",
-          '「名城線：<span class="meijo-purple">紫色</span>M」',
-          '「櫻通線：<span class="sakuradori-red">紅色</span>S」',
-          "「名古屋站S02」往「德重」方向，搭 3 站到「久屋大通站S05」轉乘「櫻通線：久屋大通站M06」（右環方向：往大曾根、本山），搭 1 站即達 「名古屋城站M07」。"
+          {
+            box: [
+              '名古屋城：<a href="https://maps.app.goo.gl/PdXhEnjTVRNQjd3e7" target="_blank" rel="noopener noreferrer">GoogleMaps</a>',
+              "名古屋城天守閣整修中，重點放在本丸御殿與金鯱橫丁。",
+              '「名城線：<span class="meijo-purple">紫色</span>M」',
+              '「櫻通線：<span class="sakuradori-red">紅色</span>S」',
+              "「名古屋站S02」往「德重」方向，搭 3 站到「久屋大通站S05」轉乘「櫻通線：久屋大通站M06」（右環方向：往大曾根、本山），搭 1 站即達 「名古屋城站M07」走 7 號出口。"
+            ]
+          },
+          {
+            box: [
+              '台灣拉麵 味仙：<a href="https://maps.app.goo.gl/jjquNJYzqHYGDDDd9" target="_blank" rel="noopener noreferrer">GoogleMaps</a>'
+            ]
+          },
+          {
+            box: [
+              '大須商店街：<a href="https://maps.app.goo.gl/mziYjUY8xk4d5ucY7" target="_blank" rel="noopener noreferrer">GoogleMaps</a>'
+            ]
+          },
+          {
+            box: [
+              '矢場味噌豬排(總店)：<a href="https://maps.app.goo.gl/jSoaaeMDuET94eMw6" target="_blank" rel="noopener noreferrer">GoogleMaps</a>',
+              '「名古屋城站M07」往榮・金山方向，經 4 站 ➝「上前津M03」轉乘「鶴舞線：<span class="tsurumai-blue">藍色</span>T」「大須觀音T08」往上小田井・犬山方向，走 2 號出口出站。'
+            ]
+          }
         ]
       },
       {
         day: "Day 6",
         title: "名古屋港水族館、電視塔＆榮商圈一日遊",
         route: "名古屋港水族館 ➝ 磁浮鐵道館 ➝ 中部電力 MIRAI TOWER ➝ 綠洲21 ➝ 山本屋總本家 ➝ 唐吉訶德 榮本店",
-        stay: "名古屋車站（名鐵旅館 名古屋車站新幹線口）",
+        stay: "",
         tips: ["水族館到磁浮鐵道館轉車較花時間。"]
       },
       {
@@ -150,6 +223,15 @@
       render();
     }
 
+    function renderTips(tips) {
+      return tips.map(t => {
+        if (typeof t === "object" && t.box) {
+          return `<div class="tip-box"><ul>${t.box.map(item => `<li>${item}</li>`).join("")}</ul></div>`;
+        }
+        return `<li>${t}</li>`;
+      }).join("");
+    }
+
     function render() {
       const filters = document.getElementById("filters");
       const chips = ["ALL", ...DAYS.map(d => d.day)].map(f => {
@@ -165,8 +247,8 @@
           <span class="badge">${d.day}</span>
           <h2 style="margin:8px 0 4px;font-size:1.08rem;">${d.title}</h2>
           <div class="route">📍 ${d.route}</div>
-          <div class="stay">🏨 ${d.stay}</div>
-          <ul>${d.tips.map(t => `<li>${t}</li>`).join("")}</ul>
+          ${d.stay ? `<div class="stay">🏨 ${d.stay}</div>` : ""}
+          <ul>${renderTips(d.tips)}</ul>
         </article>
       `).join("");
     }
