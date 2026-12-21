@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <!-- 版本：colorV1（底色 #EA7500） -->
+  <!-- 版本：colorV202612211150（底色 #EA7500） -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027 名古屋 7 天 6 夜</title>
@@ -17,6 +17,7 @@
     .chip { border: 1px solid #e5e8f0; background: #fff; color: #1f2430; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-weight: 700; }
     .chip.active { background: #e05a47; color: #fff; border-color: #e05a47; }
     .hotel { background: #fff; border: 1px solid #e5e8f0; border-radius: 14px; padding: 12px 16px; box-shadow: 0 4px 12px rgba(31, 36, 48, 0.06); }
+    .inline-thumb { display: block; width: 160px; max-width: 100%; height: auto; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f2; }
     .map-panel { display: none; background: #fff; border: 1px solid #e5e8f0; border-radius: 16px; padding: 16px; margin-bottom: 16px; }
     .map-panel.open { display: block; }
     .map-panel img { width: 100%; height: auto; display: block; border-radius: 10px; }
@@ -36,7 +37,7 @@
     .tsurumai-blue { color: #0284c7; font-weight: 700; }
   </style>
 </head>
-<body data-version="colorV1">
+<body data-version="colorV202612211150">
   <div class="wrap">
     <div class="sticky-top">
       <header>
@@ -59,7 +60,7 @@
   </div>
 
   <script>
-    const VERSION = "colorV1";
+    const VERSION = "colorV202612211150";
     const DAYS = [
       {
         day: "1/18",
@@ -80,7 +81,7 @@
           {
             box: [
               'μ-SKY 搭乘方式與購票教學：<a href="https://lazyjapan.com/regions/nagoya/transport/airport/main/" target="_blank" rel="noopener noreferrer">懶人遊日本機場交通攻略</a>、<a href="https://trainbus.meitetsu.co.jp/meitetsu-transfer/smart/diagram/Search?startId=00009406&linkId=00001057&direction=up&rule=&nodeType=station&datetime=2027-01-18T06:00%2B09:00" target="_blank" rel="noopener noreferrer">時刻表</a>',
-              'μ-SKY購票：<a href="https://www.klook.com/zh-TW/activity/15411-central-japan-international-airport-nagoya/?aid=417&utm_medium=affiliate-alwayson&utm_source=non-network&utm_campaign=417&utm_term=" target="_blank" rel="noopener noreferrer">KLOOK</a>',
+              'μ-SKY購票：<a href="https://www.klook.com/zh-TW/activity/15411-central-japan-international-airport-nagoya/?aid=417&utm_medium=affiliate-alwayson&utm_source=non-network&utm_campaign=417&utm_term=" target="_blank" rel="noopener noreferrer">KLOOK</a><img class="inline-thumb" src="image.png" alt="μ-SKY 購票參考小圖" />',
               "中部國際機場 ➝ 名鐵名古屋站：μ-SKY 約 28 分鐘（含航廈步行至月台約 5～10 分鐘）。",
               "名古屋車站再開發施工中，動線常變動，建議多留時間。"
             ]
