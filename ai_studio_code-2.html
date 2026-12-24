@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>智慧家庭中控台</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 20px 16px 80px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .title-group h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Google Home Banner */
+    .google-home-banner {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(59, 130, 246, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      backdrop-filter: blur(12px);
+    }
+
+    .gh-info h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #e0f2fe;
+    }
+
+    .gh-info p {
+      font-size: 0.8rem;
+      color: #bae6fd;
+      margin-top: 2px;
+    }
+
+    .gh-btn {
+      background: #0284c7;
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
+      transition: 0.2s;
+    }
+
+    .gh-btn:hover { background: #0369a1; }
+    .gh-btn:active { transform: scale(0.97); }
+
+    /* Quick Scenes */
+    .scenes-bar {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+
+    .scene-btn {
+      flex: 0 0 auto;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #e0f2fe;
+      padding: 8px 16px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .scene-btn:active { transform: scale(0.96); }
+    .scene-btn:hover { background: rgba(56, 189, 248, 0.28); }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 18px;
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover { border-color: rgba(255, 255, 255, 0.28); }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .app-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .app-title h2 { font-size: 1.05rem; font-weight: 600; }
+    .app-title span { font-size: 0.78rem; color: var(--text-muted); }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .pill.active { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .pill.warn { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+    /* Metrics */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .metric-item label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .metric-item value {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .ctrl-btn:active { transform: scale(0.97); }
+    .ctrl-btn.primary { background: #0284c7; border-color: #38bdf8; }
+    .ctrl-btn.on { background: rgba(34, 197, 94, 0.28); border-color: #4ade80; color: #dcfce7; }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    input[type="range"] { flex: 1; accent-color: var(--accent); }
+
+    /* Footer */
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.78rem;
+    }
+
+    .launch-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .source-tag { color: var(--text-muted); font-size: 0.72rem; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      opacity: 0;
+      transition: 0.3s;
+      z-index: 200;
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>🏠 智慧家庭中控台</h1>
+        <div class="subtitle">免主機・4G 外網可用・本機狀態面板與原廠 App 快速喚醒</div>
+      </div>
+    </header>
+
+    <!-- Google Home 網頁版總控入口 -->
+    <div class="google-home-banner">
+      <div class="gh-info">
+        <h2>🌐 Google Home 網頁版（4G 跨品牌遠端控制）</h2>
+        <p>可集中操控已綁定的石頭掃地機、Panasonic、Tapo、AIFA、Tuya 與部分 FAMMIX 設備</p>
+      </div>
+      <a class="gh-btn" href="https://home.google.com" target="_blank" rel="noopener noreferrer">
+        開啟 Google Home 網頁 ↗
+      </a>
+    </div>
+
+    <!-- 跨品牌情境按鈕 -->
+    <div class="scenes-bar">
+      <button class="scene-btn" onclick="runScene('home')">🏡 回家模式</button>
+      <button class="scene-btn" onclick="runScene('away')">🚗 離家模式</button>
+      <button class="scene-btn" onclick="runScene('sleep')">🌙 睡眠模式</button>
+    </div>
+
+    <div class="grid">
+      <!-- 1. Roborock -->
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="app-info">
+              <div class="app-logo" style="background: #dc2626;">Z</div>
+              <div class="app-title">
+                <h2>Roborock 石頭科技</h2>
+                <span>掃拖機器人</span>
+              </div>
+            </div>
+            <span class="pill active" id="roborock-pill">充電中</span>
+          </div>
+          <div class="metrics" style="margin-top:12px;">
+            <div class="metric-item"><label>電池電量</label><value id="roborock-bat">98%</value></div>
+            <div class="metric-item"><label>吸力模式</label><value id="roborock-fan">標準</value></div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="btn-row">
+            <button class="ctrl-btn primary" onclick="ctrlRoborock('start')">▶ 開始清掃</button>
+            <button class="ctrl-btn" onclick="ctrlRoborock('dock')">⚡ 回充</button>
+            <button class="ctrl-btn" onclick="ctrlRoborock('fan')">💨 切換吸力</button>
+          </div>
+          <div class="card-footer">
+            <a class="launch-link" onclick="openApp('com.roborock.smart', 'roborock://', 'Roborock')">📲 開啟 Roborock App</a>
+            <span class="source-tag">支援 Google Home</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Panasonic IoT -->
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="app-info">
+              <div class="app-logo" style="background: #1d4ed8;">IoT</div>
+              <div class="app-title">
+                <h2>Panasonic IoT TW</h2>
+                <span>客廳冷氣 / 除濕機</span>
+              </div>
+            </div>
+            <span class="pill" id="pana-pill">已關機</span>
+          </div>
+          <div class="metrics" style="margin-top:12px;">
+            <div class="metric-item"><label>設定溫度 / 室溫</label><value id="pana-temp">25°C / 27°C</value></div>
+            <div class="metric-item"><label>運轉模式</label><value id="pana-mode">冷氣</value></div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="btn-row">
+            <button class="ctrl-btn" id="pana-power-btn" onclick="ctrlPana('power')">⏻ 電源切換</button>
+            <button class="ctrl-btn" onclick="ctrlPana('down')">➖ 降溫</button>
+            <button class="ctrl-btn" onclick="ctrlPana('up')">➕ 升溫</button>
+          </div>
+          <div class="card-footer">
+            <a class="launch-link" onclick="openApp('com.panasonic.smart', '', 'Panasonic IoT')">📲 開啟 Panasonic App</a>
+            <span class="source-tag">支援 Google Home</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. FAMMIXHOME -->
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="app-info">
+              <div class="app-logo" style="background: #1e293b; border:1px solid #38bdf8;">M</div>
+              <div class="app-title">
+                <h2>FAMMIXHOME 菲米斯</h2>
+                <span>智慧電子鎖 / 居家防護</span>
+              </div>
+            </div>
+            <span class="pill active" id="fammix-pill">門鎖已鎖</span>
+          </div>
+          <div class="metrics" style="margin-top:12px;">
+            <div class="metric-item"><label>玄關大門</label><value id="fammix-lock">安全上鎖</value></div>
+            <div class="metric-item"><label>門鎖電池</label><value>85%</value></div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="btn-row">
+            <button class="ctrl-btn" id="fammix-lock-btn" onclick="ctrlFammix('lock')">🔓 遠端解鎖/上鎖</button>
+            <button class="ctrl-btn" id="fammix-cam-btn" onclick="ctrlFammix('alarm')">🔔 警戒模式</button>
+          </div>
+          <div class="card-footer">
+            <a class="launch-link" onclick="openApp('com.vichys.tw', '', 'FAMMIXHOME')">📲 開啟 FAMMIXHOME</a>
+            <span class="source-tag">部分支援 Google Home</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. GroomTribe -->
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="app-info">
+              <div class="app-logo" style="background: #0369a1;">P</div>
+              <div class="app-title">
+                <h2>Philips GroomTribe</h2>
+                <span>藍牙智慧電鬍刀</span>
+              </div>
+            </div>
+            <span class="pill warn">僅限手機藍牙</span>
+          </div>
+          <div class="metrics" style="margin-top:12px;">
+            <div class="metric-item"><label>刀頭保養倒數</label><value id="shaver-days">剩餘 12 天</value></div>
+            <div class="metric-item"><label>上次清潔</label><value id="shaver-last">2 天前</value></div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="btn-row">
+            <button class="ctrl-btn" onclick="ctrlShaver('clean')">🫧 紀錄清潔完成</button>
+            <button class="ctrl-btn" onclick="ctrlShaver('reset')">🔄 重置保養週期</button>
+          </div>
+          <div class="card-footer">
+            <a class="launch-link" onclick="openApp('com.philips.vitaskin.male', '', 'GroomTribe')">📲 開啟 GroomTribe</a>
+            <span class="source-tag">本地保養記錄</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Tapo -->
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="app-info">
+              <div class="app-logo" style="background: #0ea5e9;">⌂</div>
+              <div class="app-title">
+                <h2>TP-Link Tapo</h2>
+                <span>智慧插座 / 攝影機</span>
+              </div>
+            </div>
+            <span class="pill active" id="tapo-pill">插座供電中</span>
+          </div>
+          <div class="metrics" style="margin-top:12px;">
+            <div class="metric-item"><label>即時功率</label><value id="tapo-watt">42 W</value></div>
+            <div class="metric-item"><label>攝影機隱私罩</label><value id="tapo-priv">關閉（監控中）</value></div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="btn-row">
+            <button class="ctrl-btn on" id="tapo-plug-btn" onclick="ctrlTapo('plug')">🔌 電源插座開關</button>
+            <button class="ctrl-btn" onclick="ctrlTapo('privacy')">👁 隱私模式切換</button>
+          </div>
+          <div class="card-footer">
+            <a class="launch-link" onclick="openApp('com.tplink.iot', 'tapo://', 'Tapo')">📲 開啟 Tapo App</a>
+            <span class="source-tag">支援 Google Home</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. AIFA Smart -->
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="app-info">
+              <div class="app-logo" style="background: #0f766e;">A</div>
+              <div class="app-title">
+                <h2>AIFA Smart 艾法</h2>
+                <span>i-Ctrl 紅外線萬用遙控</span>
+              </div>
+            </div>
+            <span class="pill active">已連線雲端</span>
+          </div>
+          <div class="metrics" style="margin-top:12px;">
+            <div class="metric-item"><label>最後發射指令</label><value id="aifa-cmd">待命</value></div>
+            <div class="metric-item"><label>室內環境溫度</label><value>26.4°C</value></div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="btn-row">
+            <button class="ctrl-btn" onclick="ctrlAifa('📺 電視電源')">📺 電視開/關</button>
+            <button class="ctrl-btn" onclick="ctrlAifa('🌀 電扇擺頭')">🌀 電扇</button>
+            <button class="ctrl-btn" onclick="ctrlAifa('🔇 靜音')">🔇 靜音</button>
+          </div>
+          <div class="card-footer">
+            <a class="launch-link" onclick="openApp('tw.com.aifa.ictrl_pro', '', 'AIFA Smart')">📲 開啟 AIFA Smart</a>
+            <span class="source-tag">支援 Google Home</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Tuya -->
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <div class="app-info">
+              <div class="app-logo" style="background: #ea580c;">t</div>
+              <div class="app-title">
+                <h2>Tuya 塗鴉智能</h2>
+                <span>臥室智慧調光吸頂燈</span>
+              </div>
+            </div>
+            <span class="pill active" id="tuya-pill">開啟 75%</span>
+          </div>
+          <div class="controls" style="margin-top:12px;">
+            <div class="btn-row">
+              <button class="ctrl-btn on" id="tuya-light-btn" onclick="ctrlTuya('toggle')">💡 燈光開關</button>
+            </div>
+            <div class="range-row">
+              <span>亮度</span>
+              <input type="range" min="10" max="100" value="75" id="tuya-bri" oninput="ctrlTuya('bri', this.value)" />
+              <span id="tuya-bri-val">75%</span>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="card-footer">
+            <a class="launch-link" onclick="openApp('com.tuya.smart', 'tuyaSmart://', 'Tuya')">📲 開啟 Tuya App</a>
+            <span class="source-tag">支援 Google Home</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // 本機狀態紀錄（儲存於 localStorage）
+    const defaultState = {
+      roborock: { status: '充電中', bat: 98, fanIdx: 1, fans: ['安靜', '標準', '強力', 'MAX'] },
+      pana: { on: false, temp: 25, room: 27, mode: '冷氣' },
+      fammix: { locked: true, alarm: false },
+      shaver: { days: 12, last: '2 天前' },
+      tapo: { on: true, watt: 42, privacy: false },
+      aifa: { cmd: '待命' },
+      tuya: { on: true, bri: 75 }
+    };
+
+    let state = JSON.parse(localStorage.getItem('smartHomeState')) || defaultState;
+
+    function saveState() {
+      localStorage.setItem('smartHomeState', JSON.stringify(state));
+      render();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // Android 喚醒 App 函式（附帶 Google Play 備援連結）
+    function openApp(packageName, customScheme, appName) {
+      const playUrl = `https://play.google.com/store/apps/details?id=${packageName}`;
+      const isAndroid = /Android/i.test(navigator.userAgent);
+
+      if (!isAndroid) {
+        showToast(`非 Android 瀏覽器，為您開啟 ${appName} 的 Google Play 頁面`);
+        window.open(playUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      const intentUrl = `intent://#Intent;package=${packageName};action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;S.browser_fallback_url=${encodeURIComponent(playUrl)};end`;
+
+      if (customScheme) {
+        const start = Date.now();
+        window.location.href = customScheme;
+        setTimeout(() => {
+          if (!document.hidden && Date.now() - start < 1500) {
+            window.location.href = intentUrl;
+          }
+        }, 750);
+      } else {
+        window.location.href = intentUrl;
+      }
+    }
+
+    // 各裝置操作邏輯（儲存於本機）
+    function ctrlRoborock(action) {
+      if (action === 'start') {
+        state.roborock.status = '全屋清掃中';
+        showToast('🤖 Roborock 狀態已記錄為：開始清掃');
+      } else if (action === 'dock') {
+        state.roborock.status = '充電中';
+        showToast('⚡ Roborock 狀態已記錄為：返回充電');
+      } else if (action === 'fan') {
+        state.roborock.fanIdx = (state.roborock.fanIdx + 1) % state.roborock.fans.length;
+        showToast(`💨 吸力已切換為：${state.roborock.fans[state.roborock.fanIdx]}`);
+      }
+      saveState();
+    }
+
+    function ctrlPana(action) {
+      if (action === 'power') {
+        state.pana.on = !state.pana.on;
+        showToast(state.pana.on ? '❄ Panasonic 冷氣面板：已開啟' : '⏻ Panasonic 冷氣面板：已關閉');
+      } else if (action === 'up' && state.pana.temp < 30) {
+        state.pana.temp++;
+        showToast(`🌡 設定溫度：${state.pana.temp}°C`);
+      } else if (action === 'down' && state.pana.temp > 16) {
+        state.pana.temp--;
+        showToast(`🌡 設定溫度：${state.pana.temp}°C`);
+      }
+      saveState();
+    }
+
+    function ctrlFammix(action) {
+      if (action === 'lock') {
+        state.fammix.locked = !state.fammix.locked;
+        showToast(state.fammix.locked ? '🔒 玄關電子鎖狀態：已上鎖' : '🔓 玄關電子鎖狀態：已解鎖');
+      } else {
+        state.fammix.alarm = !state.fammix.alarm;
+        showToast(state.fammix.alarm ? '🚨 FAMMIX 防護警戒已啟動' : '🔕 防護警戒已解除');
+      }
+      saveState();
+    }
+
+    function ctrlShaver(action) {
+      if (action === 'clean') {
+        state.shaver.last = '剛剛';
+        showToast('🫧 已紀錄電鬍刀清潔');
+      } else {
+        state.shaver.days = 30;
+        showToast('🔄 已重置刀頭保養週期（30天）');
+      }
+      saveState();
+    }
+
+    function ctrlTapo(action) {
+      if (action === 'plug') {
+        state.tapo.on = !state.tapo.on;
+        state.tapo.watt = state.tapo.on ? 42 : 0;
+        showToast(state.tapo.on ? '🔌 Tapo 插座狀態：通電中' : '🔌 Tapo 插座狀態：已關閉');
+      } else {
+        state.tapo.privacy = !state.tapo.privacy;
+        showToast(state.tapo.privacy ? '🙈 Tapo 攝影機已切換為隱私遮蔽' : '👁 Tapo 攝影機恢復監控');
+      }
+      saveState();
+    }
+
+    function ctrlAifa(cmd) {
+      state.aifa.cmd = cmd;
+      showToast(`📡 AIFA 面板已記錄指令：${cmd}`);
+      saveState();
+    }
+
+    function ctrlTuya(action, val) {
+      if (action === 'toggle') {
+        state.tuya.on = !state.tuya.on;
+        showToast(state.tuya.on ? '💡 Tuya 智慧燈狀態：已開啟' : '🌑 Tuya 智慧燈狀態：已關閉');
+      } else if (action === 'bri') {
+        state.tuya.on = true;
+        state.tuya.bri = Number(val);
+      }
+      saveState();
+    }
+
+    // 跨設備情境標記
+    function runScene(type) {
+      if (type === 'home') {
+        state.tuya.on = true; state.tuya.bri = 80;
+        state.pana.on = true; state.pana.temp = 25;
+        state.tapo.on = true; state.tapo.watt = 42;
+        state.fammix.alarm = false;
+        showToast('🏡 已套用「回家模式」面板狀態');
+      } else if (type === 'away') {
+        state.tuya.on = false;
+        state.pana.on = false;
+        state.roborock.status = '全屋清掃中';
+        state.fammix.locked = true; state.fammix.alarm = true;
+        state.tapo.privacy = false;
+        showToast('🚗 已套用「離家模式」面板狀態');
+      } else if (type === 'sleep') {
+        state.tuya.on = true; state.tuya.bri = 15;
+        state.pana.on = true; state.pana.temp = 26;
+        state.fammix.locked = true;
+        showToast('🌙 已套用「睡眠模式」面板狀態');
+      }
+      saveState();
+    }
+
+    // 畫面渲染
+    function render() {
+      // Roborock
+      document.getElementById('roborock-pill').textContent = state.roborock.status;
+      document.getElementById('roborock-bat').textContent = state.roborock.bat + '%';
+      document.getElementById('roborock-fan').textContent = state.roborock.fans[state.roborock.fanIdx];
+
+      // Panasonic
+      const pPill = document.getElementById('pana-pill');
+      pPill.textContent = state.pana.on ? '運轉中' : '已關機';
+      pPill.className = 'pill ' + (state.pana.on ? 'active' : '');
+      document.getElementById('pana-temp').textContent = `${state.pana.temp}°C / ${state.pana.room}°C`;
+      document.getElementById('pana-power-btn').className = 'ctrl-btn ' + (state.pana.on ? 'on' : '');
+
+      // FAMMIX
+      const fPill = document.getElementById('fammix-pill');
+      fPill.textContent = state.fammix.locked ? '門鎖已鎖' : '門鎖開啟';
+      fPill.className = 'pill ' + (state.fammix.locked ? 'active' : 'warn');
+      document.getElementById('fammix-lock').textContent = state.fammix.locked ? '安全上鎖' : '未上鎖';
+      document.getElementById('fammix-cam-btn').className = 'ctrl-btn ' + (state.fammix.alarm ? 'on' : '');
+
+      // Shaver
+      document.getElementById('shaver-days').textContent = `剩餘 ${state.shaver.days} 天`;
+      document.getElementById('shaver-last').textContent = state.shaver.last;
+
+      // Tapo
+      const tPill = document.getElementById('tapo-pill');
+      tPill.textContent = state.tapo.on ? '插座供電中' : '插座已關閉';
+      tPill.className = 'pill ' + (state.tapo.on ? 'active' : '');
+      document.getElementById('tapo-watt').textContent = state.tapo.watt + ' W';
+      document.getElementById('tapo-priv').textContent = state.tapo.privacy ? '開啟（遮蔽中）' : '關閉（監控中）';
+      document.getElementById('tapo-plug-btn').className = 'ctrl-btn ' + (state.tapo.on ? 'on' : '');
+
+      // AIFA
+      document.getElementById('aifa-cmd').textContent = state.aifa.cmd;
+
+      // Tuya
+      const lPill = document.getElementById('tuya-pill');
+      lPill.textContent = state.tuya.on ? `開啟 ${state.tuya.bri}%` : '已關閉';
+      lPill.className = 'pill ' + (state.tuya.on ? 'active' : '');
+      document.getElementById('tuya-light-btn').className = 'ctrl-btn ' + (state.tuya.on ? 'on' : '');
+      document.getElementById('tuya-bri').value = state.tuya.bri;
+      document.getElementById('tuya-bri-val').textContent = state.tuya.bri + '%';
+    }
+
+    render();
+  </script>
+</body>
+</html>
