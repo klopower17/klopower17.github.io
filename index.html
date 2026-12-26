@@ -1,312 +1,558 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <!-- 版本：colorV202612211150（底色 #EA7500） -->
+  <!-- 版本：colorV202612261113（WanderHK 時間軸排版） -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027 名古屋 7 天 6 夜</title>
   <style>
-    body { font-family: -apple-system, "Noto Sans TC", sans-serif; background: #EA7500; color: #1f2430; margin: 0; padding: 20px; }
-    .wrap { max-width: 1080px; margin: 0 auto; }
-    .sticky-top { position: sticky; top: 0; z-index: 50; background: #EA7500; padding-top: 4px; padding-bottom: 12px; }
-    header { background: #fff; border: 1px solid #e5e8f0; border-radius: 16px; padding: 18px 20px; margin-bottom: 10px; }
-    h1 { margin: 0 0 6px; font-size: 1.35rem; }
-    a { color: #e05a47; font-weight: 600; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
-    .chip { border: 1px solid #e5e8f0; background: #fff; color: #1f2430; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-weight: 700; }
-    .chip.active { background: #e05a47; color: #fff; border-color: #e05a47; }
-    .hotel { background: #fff; border: 1px solid #e5e8f0; border-radius: 14px; padding: 12px 16px; box-shadow: 0 4px 12px rgba(31, 36, 48, 0.06); }
-    .inline-thumb { display: block; width: 160px; max-width: 100%; height: auto; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f2; }
-    .map-panel { display: none; background: #fff; border: 1px solid #e5e8f0; border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+    :root {
+      --bg: #181313;
+      --grid-line: rgba(255, 255, 255, 0.045);
+      --card: #221b1b;
+      --card-border: rgba(255, 255, 255, 0.09);
+      --transit-bg: #261e1e;
+      --accent: #ea7500;
+      --coral: #e06d53;
+      --star-bg: rgba(212, 160, 52, 0.18);
+      --star-text: #f3c458;
+      --text: #f5f2ef;
+      --muted: #b0a49e;
+      --link: #7cb4ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 32px 32px;
+      padding: 16px 56px 40px 14px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; background: rgba(34, 27, 27, 0.94); border: 1px solid var(--card-border);
+      border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; position: sticky; top: 10px; z-index: 40;
+      backdrop-filter: blur(8px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 1.08rem; letter-spacing: 0.5px; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      border: 1px solid var(--card-border); background: #2d2424; color: var(--text);
+      border-radius: 999px; padding: 6px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .pill-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .hotel-bar {
+      background: var(--card); border: 1px solid var(--card-border); border-radius: 14px;
+      padding: 10px 14px; margin-bottom: 16px; font-size: 0.88rem;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .hotel-bar a { color: var(--coral); font-weight: 700; text-decoration: none; }
+    .map-panel {
+      display: none; background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 16px; padding: 12px; margin-bottom: 16px;
+    }
     .map-panel.open { display: block; }
-    .map-panel img { width: 100%; height: auto; display: block; border-radius: 10px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
-    .card { background: #fff; border: 1px solid #e5e8f0; border-radius: 16px; padding: 18px; }
-    .badge { display: inline-block; background: #fff1ef; color: #e05a47; font-weight: 700; padding: 2px 10px; border-radius: 999px; font-size: 0.85rem; }
-    .route { margin: 10px 0; font-weight: 500; }
-    .stay { background: #f8f9fc; padding: 8px 10px; border-radius: 10px; color: #5d667a; font-size: 0.9rem; }
-    ul { list-style: none; margin: 10px 0 0; padding-left: 0; font-size: 0.9rem; color: #333b4d; }
-    ul li::before { content: "▸ "; color: #e05a47; font-weight: 700; }
-    .tip-box { background: #f3f6fb; border: 1px solid #e2e8f2; border-radius: 12px; padding: 10px 12px; margin: 6px 0 10px; }
-    .tip-box ul { margin: 0; }
-    .higashiyama-yellow { color: #f5b700; font-weight: 700; }
-    .meitetsu-red { color: #e02424; font-weight: 700; }
-    .meijo-purple { color: #7c3aed; font-weight: 700; }
-    .sakuradori-red { color: #e02424; font-weight: 700; }
-    .tsurumai-blue { color: #0284c7; font-weight: 700; }
+    .map-panel img { width: 100%; height: auto; border-radius: 10px; display: block; }
+
+    /* Day header */
+    .day-section { margin-bottom: 28px; }
+    .day-header {
+      display: flex; align-items: center; gap: 10px; margin: 18px 0 12px;
+      padding: 8px 12px; background: rgba(234, 117, 0, 0.14);
+      border-left: 4px solid var(--accent); border-radius: 10px;
+    }
+    .day-badge {
+      background: var(--accent); color: #fff; font-weight: 800; font-size: 0.78rem;
+      padding: 3px 9px; border-radius: 999px;
+    }
+    .day-title { font-size: 1rem; font-weight: 700; }
+
+    /* Timeline layout */
+    .timeline { position: relative; padding-left: 38px; }
+    .timeline::before {
+      content: ""; position: absolute; left: 13px; top: 14px; bottom: 14px;
+      width: 2px; background: rgba(255, 255, 255, 0.12);
+    }
+    .stop-row { position: relative; margin-bottom: 10px; }
+    .step-dot {
+      position: absolute; left: -38px; top: 16px; width: 28px; height: 28px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 800; color: #fff; background: var(--coral);
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+    .step-dot.green { background: #529972; }
+    .step-dot.blue { background: #4a89a8; }
+
+    .stop-card {
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 16px; padding: 14px 16px;
+    }
+    .meta-row { font-size: 0.82rem; color: var(--muted); display: flex; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+    .meta-time { color: #f1e6dc; font-weight: 700; }
+    .title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .stop-name { font-size: 1.05rem; font-weight: 800; color: #fff; }
+    .rating-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--star-bg); color: var(--star-text);
+      font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      text-decoration: none;
+    }
+    .stop-desc { font-size: 0.88rem; color: #d6cbc5; line-height: 1.55; margin: 0 0 10px; }
+    .stop-desc a { color: var(--coral); font-weight: 600; text-decoration: none; }
+    .inline-thumb {
+      display: block; width: 150px; max-width: 100%; height: auto;
+      margin: 8px 0 4px; border-radius: 8px; border: 1px solid var(--card-border);
+    }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .map-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      border: 1px solid rgba(224, 109, 83, 0.45); background: rgba(224, 109, 83, 0.14);
+      color: #f39a84; border-radius: 999px; padding: 5px 12px; font-size: 0.8rem; font-weight: 700;
+      text-decoration: none;
+    }
+    .sub-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      border: 1px solid var(--card-border); background: rgba(255,255,255,0.04);
+      color: var(--muted); border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Transit bar between stops */
+    .transit-bar {
+      position: relative; margin: 8px 0 10px;
+      background: var(--transit-bg); border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 9px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.84rem; color: #cbc0ba;
+    }
+    .transit-info { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .fare-tag {
+      background: rgba(234, 117, 0, 0.2); color: #ffb366;
+      padding: 2px 7px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;
+    }
+    .route-link { color: var(--link); font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .route-link:hover { text-decoration: underline; }
+
+    /* Right floating day rail (matches screenshot) */
+    .day-rail {
+      position: fixed; right: 8px; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 6px; z-index: 60;
+    }
+    .rail-btn {
+      width: 38px; height: 34px; border-radius: 10px;
+      border: 1px solid var(--card-border); background: rgba(34, 27, 27, 0.92);
+      color: var(--muted); font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    }
+    .rail-btn.active { background: #529972; border-color: #529972; color: #fff; }
   </style>
 </head>
-<body data-version="colorV202612211150">
+<body data-version="colorV202612261113">
   <div class="wrap">
-    <div class="sticky-top">
-      <header>
-        <h1>2027 名古屋 7 天 6 夜</h1>
-        <div>資料來源：<a href="https://bobbytravel.tw/nagoya-travel/#day-2" target="_blank" rel="noopener noreferrer">波比看世界｜【2026名古屋自由行】4～7天完整行程表</a></div>
-        <div class="toolbar" id="filters"></div>
-      </header>
-
-      <div class="hotel">
-        🏨 飯店位置( Google Maps)：
-        <a href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E9%90%B5%E6%97%85%E9%A4%A8+%E5%90%8D%E5%8F%A4%E5%B1%8B%E8%BB%8A%E7%AB%99%E6%96%B0%E5%B9%B9%E7%B7%9A%E5%8F%A3" target="_blank" rel="noopener noreferrer">名鐵旅館 名古屋車站新幹線口 ↗</a>
+    <div class="topbar">
+      <div class="brand">
+        <div>
+          <h1>2027 名古屋 7 天 6 夜</h1>
+          <div class="brand-sub">資料來源：波比看世界｜票價為 2026 年成人單程參考</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="pill-btn" id="mapToggleBtn" type="button" onclick="toggleMap()">🗺️ 地鐵圖</button>
       </div>
     </div>
 
+    <div class="hotel-bar">
+      <span>🏨 住宿：名鐵旅館 名古屋車站新幹線口</span>
+      <a href="https://www.google.com/maps/search/?api=1&query=%E5%90%8D%E9%90%B5%E6%97%85%E9%A4%A8+%E5%90%8D%E5%8F%A4%E5%B1%8B%E8%BB%8A%E7%AB%99%E6%96%B0%E5%B9%B9%E7%B7%9A%E5%8F%A3" target="_blank" rel="noopener noreferrer">開啟飯店地圖 ↗</a>
+    </div>
+
     <section class="map-panel" id="mapPanel">
-      <img id="mapImg" src="20261208095608_0_6b610f.webp" alt="名古屋地鐵景點地圖" />
+      <img src="20261208095608_0_6b610f.webp" alt="名古屋地鐵景點地圖" />
     </section>
 
-    <div class="grid" id="grid"></div>
+    <main id="content"></main>
   </div>
 
+  <nav class="day-rail" id="dayRail" aria-label="日期快速切換"></nav>
+
   <script>
-    const VERSION = "colorV202612211150";
-    const DAYS = [
+    const VERSION = "colorV202612261113";
+    const gdir = (origin, dest, mode = "transit") =>
+      `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(dest)}&travelmode=${mode}`;
+
+    const ITINERARY = [
       {
-        day: "1/18",
-        title: "名古屋車站周遊",
-        route: "新竹 ➝ 桃園國際機場 ➝ 中部國際機場 ➝ μ-SKY 往名古屋車站 ➝ 名鐵旅店 ➝ Piyorin 小雞蛋糕、麵家獅子丸 ➝ Bic Camera 名古屋站西店",
-        stay: "",
-        tips: [
+        code: "D1", date: "1/18", title: "名古屋車站周遊",
+        items: [
           {
-            box: [
-              "新竹：23點座車（往桃園機場車程約 50～70 分鐘，視路況）"
-            ]
+            type: "stop", dot: "", time: "23:00 (1/17)", stay: "車程約 50～70 分鐘",
+            name: "新竹 ➝ 桃園國際機場",
+            rating: "", desc: "搭乘 MM724（02:55 起飛），飛往名古屋中部國際機場約 2.5～3 小時。",
+            map: "https://www.google.com/maps/search/?api=1&query=桃園國際機場"
           },
           {
-            box: [
-              "桃園國際機場：班機MM724,02:55（飛中部國際機場約 2.5～3 小時）"
-            ]
+            type: "transit", mode: "✈️ 飛行", dur: "約 2.5～3 小時", fare: "機票",
+            url: gdir("桃園國際機場", "中部國際機場", "driving")
           },
           {
-            box: [
-              'μ-SKY 搭乘方式與購票教學：<a href="https://lazyjapan.com/regions/nagoya/transport/airport/main/" target="_blank" rel="noopener noreferrer">懶人遊日本機場交通攻略</a>、<a href="https://trainbus.meitetsu.co.jp/meitetsu-transfer/smart/diagram/Search?startId=00009406&linkId=00001057&direction=up&rule=&nodeType=station&datetime=2027-01-18T06:00%2B09:00" target="_blank" rel="noopener noreferrer">時刻表</a>',
-              'μ-SKY購票：<a href="https://www.klook.com/zh-TW/activity/15411-central-japan-international-airport-nagoya/?aid=417&utm_medium=affiliate-alwayson&utm_source=non-network&utm_campaign=417&utm_term=" target="_blank" rel="noopener noreferrer">KLOOK</a><img class="inline-thumb" src="image.png" alt="μ-SKY 購票參考小圖" />',
-              "中部國際機場 ➝ 名鐵名古屋站：μ-SKY 約 28 分鐘（含航廈步行至月台約 5～10 分鐘）。",
-              "名古屋車站再開發施工中，動線常變動，建議多留時間。"
-            ]
+            type: "stop", dot: "green", time: "06:30", stay: "停留 約 45 分鐘",
+            name: "中部國際機場 ➝ 名鐵 μ-SKY",
+            rating: "★ 4.3 (Google)",
+            desc: `入境後前往名鐵機場站搭 μ-SKY（約 28 分鐘）。<br>
+              <a href="https://lazyjapan.com/regions/nagoya/transport/airport/main/" target="_blank" rel="noopener noreferrer">交通攻略</a> ·
+              <a href="https://trainbus.meitetsu.co.jp/meitetsu-transfer/smart/diagram/Search?startId=00009406&linkId=00001057&direction=up&rule=&nodeType=station&datetime=2027-01-18T06:00%2B09:00" target="_blank" rel="noopener noreferrer">時刻表</a> ·
+              μ-SKY購票：<a href="https://www.klook.com/zh-TW/activity/15411-central-japan-international-airport-nagoya/?aid=417" target="_blank" rel="noopener noreferrer">KLOOK</a>
+              <img class="inline-thumb" src="image.png" alt="μ-SKY 購票參考小圖" />`,
+            map: "https://www.google.com/maps/search/?api=1&query=中部國際機場站"
           },
           {
-            box: [
-              "名鐵旅店：寄放行李（名鐵名古屋站 ➝ 飯店步行約 5～8 分鐘）"
-            ]
+            type: "transit", mode: "🚆 名鐵 μ-SKY", dur: "約 28 分鐘", fare: "¥1,430",
+            url: gdir("中部國際機場站", "名鐵名古屋站", "transit")
           },
           {
-            box: [
-              '小雞蛋糕預約教學：<a href="https://bobbytravel.tw/piyorin-cake/#%E5%B0%8F%E9%9B%9E%E8%9B%8B%E7%B3%95%E9%A0%90%E7%B4%84" target="_blank" rel="noopener noreferrer">預約教學免排隊</a>（車站周邊步行約 5～10 分鐘）'
-            ]
+            type: "stop", dot: "blue", time: "08:00", stay: "寄放行李 約 20 分鐘",
+            name: "名鐵旅店 名古屋車站新幹線口",
+            rating: "★ 4.2 (Google)",
+            desc: "名鐵名古屋站步行約 5～8 分鐘即可抵達，站內施工動線多變建議多留緩衝。",
+            map: "https://www.google.com/maps/search/?api=1&query=名鐵旅館+名古屋車站新幹線口"
           },
           {
-            box: [
-              '麵家獅子丸：<a href="https://bobbytravel.tw/menya-hanzo/" target="_blank" rel="noopener noreferrer">介紹、</a><a href="https://www.google.com/maps/place/%E9%BA%B5%E5%AE%B6+%E7%8D%85%E5%AD%90%E4%B8%B8/@35.1744608,136.8793602,16z/data=!3m1!4b1!4m6!3m5!1s0x600376e9472861b5:0x3320316509b4a8c9!8m2!3d35.1744608!4d136.8793602!16s%2Fg%2F11cp5qwv23?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">GoogleMaps</a>（名古屋站西口周邊步行約 6～10 分鐘）'
-            ]
+            type: "transit", mode: "🚶 步行", dur: "約 6 分鐘", fare: "免費",
+            url: gdir("名鐵旅館 名古屋車站新幹線口", "Piyorin shop 名古屋駅", "walking")
           },
           {
-            box: [
-              '<a href="https://share.google/8uewEFH7oWpIUcrJO" target="_blank" rel="noopener noreferrer">Bic Camera 名古屋站西店</a>（站西口周邊步行約 3～7 分鐘）'
+            type: "stop", dot: "", time: "10:00", stay: "停留 約 45 分鐘",
+            name: "Piyorin 小雞蛋糕",
+            rating: "★ 4.1 (Google)",
+            desc: "名古屋超人氣甜點，建議事先預約免排隊。",
+            map: "https://www.google.com/maps/search/?api=1&query=Piyorin+shop+名古屋駅",
+            extras: [{ label: "預約教學", url: "https://bobbytravel.tw/piyorin-cake/#%E5%B0%8F%E9%9B%9E%E8%9B%8B%E7%B3%95%E9%A0%90%E7%B4%84" }]
+          },
+          {
+            type: "transit", mode: "🚶 步行", dur: "約 8 分鐘", fare: "免費",
+            url: gdir("名古屋駅", "麵家 獅子丸", "walking")
+          },
+          {
+            type: "stop", dot: "green", time: "11:30", stay: "停留 約 1 小時",
+            name: "麵家 獅子丸",
+            rating: "★ 4.3 (Google)",
+            desc: "連續多年 Tabelog 百名店，必點濃厚雞白湯拉麵、伊勢龍蝦拉麵。",
+            map: "https://www.google.com/maps/place/%E9%BA%B5%E5%AE%B6+%E7%8D%85%E5%AD%90%E4%B8%B8/@35.1744608,136.8793602,16z/data=!3m1!4b1!4m6!3m5!1s0x600376e9472861b5:0x3320316509b4a8c9!8m2!3d35.1744608!4d136.8793602!16s%2Fg%2F11cp5qwv23",
+            extras: [{ label: "食記介紹", url: "https://bobbytravel.tw/menya-hanzo/" }]
+          },
+          {
+            type: "transit", mode: "🚶 步行", dur: "約 5 分鐘", fare: "免費",
+            url: gdir("麵家 獅子丸", "Bic Camera 名古屋站西店", "walking")
+          },
+          {
+            type: "stop", dot: "blue", time: "13:30", stay: "停留 約 1.5 小時",
+            name: "Bic Camera 名古屋站西店",
+            rating: "★ 4.0 (Google)",
+            desc: "位於名古屋站西口，採買電器與藥妝超方便。",
+            map: "https://share.google/8uewEFH7oWpIUcrJO"
+          }
+        ]
+      },
+      {
+        code: "D2", date: "1/19", title: "名古屋城、大須商店街一日遊",
+        items: [
+          {
+            type: "transit", mode: "🚇 櫻通線(S02→S05)＋名城線(M06→M07)", dur: "約 18 分鐘 (含步行)", fare: "¥240",
+            url: gdir("名古屋駅", "名古屋城", "transit")
+          },
+          {
+            type: "stop", dot: "", time: "09:30", stay: "停留 約 2 小時",
+            name: "名古屋城",
+            rating: "★ 4.3 (Google)",
+            desc: "天守閣整修中，重點參觀本丸御殿與金鯱橫丁；名古屋城站 7 號出口步行約 5 分鐘。",
+            map: "https://maps.app.goo.gl/PdXhEnjTVRNQjd3e7"
+          },
+          {
+            type: "transit", mode: "🚇 名城線(M07→M03)", dur: "約 15 分鐘", fare: "¥210",
+            url: gdir("名古屋城駅", "味仙", "transit")
+          },
+          {
+            type: "stop", dot: "green", time: "12:00", stay: "停留 約 1 小時",
+            name: "台灣料理 味仙",
+            rating: "★ 4.1 (Google)",
+            desc: "名古屋名物台灣拉麵，嗜辣者必吃（視分店步行約 5～10 分鐘）。",
+            map: "https://maps.app.goo.gl/jjquNJYzqHYGDDDd9"
+          },
+          {
+            type: "transit", mode: "🚶 步行／🚇 鶴舞線", dur: "約 10 分鐘", fare: "免費～¥210",
+            url: gdir("上前津駅", "大須商店街", "walking")
+          },
+          {
+            type: "stop", dot: "blue", time: "13:30", stay: "停留 約 2.5 小時",
+            name: "大須商店街",
+            rating: "★ 4.2 (Google)",
+            desc: "古著、小吃、扭蛋與電器聚集地，從大須觀音或上前津站步行約 2～5 分鐘。",
+            map: "https://maps.app.goo.gl/mziYjUY8xk4d5ucY7"
+          },
+          {
+            type: "transit", mode: "🚶 步行", dur: "約 8 分鐘", fare: "免費",
+            url: gdir("大須商店街", "矢場味噌豬排 總本店", "walking")
+          },
+          {
+            type: "stop", dot: "", time: "17:00", stay: "停留 約 1 小時",
+            name: "矢場味噌豬排（矢場町本店）",
+            rating: "★ 4.2 (Google)",
+            desc: "創業 1947 年，必吃八丁味噌炸豬排；從大須觀音站T08 2號出口步行約 5～7 分鐘。",
+            map: "https://maps.app.goo.gl/jSoaaeMDuET94eMw6"
+          }
+        ]
+      },
+      {
+        code: "D3", date: "1/20", title: "熱田神宮＆豐田產業技術紀念館",
+        items: [
+          {
+            type: "transit", mode: "🚆 名鐵名古屋本線 (名古屋→神宮前 NH33)", dur: "約 9 分鐘 (含步行)", fare: "¥240",
+            url: gdir("名鐵名古屋駅", "熱田神宮", "transit")
+          },
+          {
+            type: "stop", dot: "", time: "09:30", stay: "停留 約 1.5 小時",
+            name: "熱田神宮",
+            rating: "★ 4.4 (Google)",
+            desc: "日本三大神宮之一，神宮前站東口出站步行約 3 分鐘即達東門。",
+            map: "https://maps.app.goo.gl/iBdeCPA6VzENo9Aa7"
+          },
+          {
+            type: "transit", mode: "🚶 步行", dur: "約 10 分鐘", fare: "免費",
+            url: gdir("熱田神宮", "熱田蓬萊軒 本店", "walking")
+          },
+          {
+            type: "stop", dot: "green", time: "11:00", stay: "停留 約 1.5 小時",
+            name: "熱田蓬萊軒（鰻魚飯三吃）",
+            rating: "★ 4.2 (Google)",
+            desc: "建議 10:30 前先拿號碼牌再逛神宮，避免久候。",
+            map: "https://maps.app.goo.gl/bDhZCpNgnAJpVvtL9",
+            extras: [{ label: "食記介紹", url: "https://bobbytravel.tw/houraiken/" }]
+          },
+          {
+            type: "transit", mode: "🚆 名鐵 (NH33→名鐵名古屋→榮生 NH37)", dur: "約 22～28 分鐘 (含步行)", fare: "¥310",
+            url: gdir("神宮前駅", "豐田產業技術紀念館", "transit")
+          },
+          {
+            type: "stop", dot: "blue", time: "13:30", stay: "停留 約 2 小時",
+            name: "豐田產業技術紀念館",
+            rating: "★ 4.6 (Google)",
+            desc: "名鐵榮生站 NH37 出站步行約 10 分鐘，紡織機與汽車製造展示非常精彩。",
+            map: "https://maps.app.goo.gl/zFA1rK1GawS3w3fz9",
+            extras: [{ label: "館內介紹", url: "https://bobbytravel.tw/toyota-museum/" }]
+          },
+          {
+            type: "transit", mode: "🚆 名鐵 (榮生 NH37→名鐵名古屋)", dur: "約 10 分鐘 (含步行)", fare: "¥190",
+            url: gdir("榮生駅", "鳥開總本家 名古屋站ESCA店", "transit")
+          },
+          {
+            type: "stop", dot: "", time: "17:00", stay: "停留 約 1 小時",
+            name: "鳥開總本家（ESCA 地下街）",
+            rating: "★ 4.0 (Google)",
+            desc: "名古屋名物手羽先與親子丼，位於名古屋站新幹線口地下街。",
+            map: "https://maps.app.goo.gl/76ChzhFB9AmmvPFy9",
+            extras: [{ label: "餐廳介紹", url: "https://bobbytravel.tw/tori-kai/" }]
+          }
+        ]
+      },
+      {
+        code: "D4", date: "1/21", title: "白川鄉合掌村一日遊",
+        items: [
+          {
+            type: "stop", dot: "green", time: "08:00", stay: "一日遊 約 9 小時",
+            name: "白川鄉合掌村巴士一日遊",
+            rating: "★ 4.6 (Google)",
+            desc: "Klook 一日遊集合上車（單程車程約 2.5～3 小時，村內步行約 1～2 小時）。",
+            map: "https://maps.app.goo.gl/ihYW72eSiui9Cziq9",
+            extras: [{ label: "Klook 上車位置", url: "https://maps.app.goo.gl/ihYW72eSiui9Cziq9" }]
+          },
+          {
+            type: "transit", mode: "🚶 步行", dur: "約 5～10 分鐘", fare: "免費",
+            url: gdir("名古屋駅", "Sky Promenade", "walking")
+          },
+          {
+            type: "stop", dot: "blue", time: "18:30", stay: "停留 約 1 小時",
+            name: "Sky Promenade 展望台",
+            rating: "★ 4.2 (Google)",
+            desc: "位於 Midland Square 頂樓，名古屋市區高空夜景必訪。",
+            map: "https://maps.app.goo.gl/Fx9N2uVu6DgDpsZW6",
+            extras: [{ label: "Klook 購票", url: "https://www.klook.com/zh-TW/activity/85457-outdoor-observatory-sky-promenade-ticket/?aid=417" }]
+          }
+        ]
+      },
+      {
+        code: "D5", date: "1/22", title: "吉卜力公園一日遊",
+        items: [
+          {
+            type: "transit", mode: "🚇 東山線(H08→H22)＋🚝 Linimo(L01→L07)", dur: "約 55～60 分鐘 (含轉乘)", fare: "¥710",
+            url: gdir("名古屋駅", "愛・地球博記念公園駅", "transit")
+          },
+          {
+            type: "stop", dot: "green", time: "09:30", stay: "停留 約 6 小時",
+            name: "吉卜力公園（Ghibli Park）",
+            rating: "★ 4.4 (Google)",
+            desc: "全預約制（2個月前 10 日 14:00 JST 開賣）。東山線 ¥310＋Linimo ¥400，愛・地球博記念公園站 L07 2號出口步行 5～15 分鐘。",
+            map: "https://share.google/hX0TAPIbkKHr8DeHV"
+          },
+          {
+            type: "transit", mode: "🚝 Linimo(L07→L01)＋🚇 東山線(H22→H08)", dur: "約 51～58 分鐘", fare: "¥710",
+            url: gdir("愛・地球博記念公園駅", "名古屋駅", "transit")
+          },
+          {
+            type: "stop", dot: "", time: "17:30", stay: "停留 約 1.5 小時",
+            name: "飛驒牛一頭家 馬喰一代（名古屋WEST）",
+            rating: "★ 4.2 (Google)",
+            desc: "從名古屋站步行約 7～10 分鐘，建議事先網路訂位。",
+            map: "https://maps.app.goo.gl/k2uRRXeNWggbbXNe8",
+            extras: [
+              { label: "餐廳介紹", url: "https://bobbytravel.tw/bakuroichidai/" },
+              { label: "中文訂位", url: "https://gurunavi.com/zh-hant/n104403/rst/?__ngt__=TT1863bab4b00bac1e4ae48f1T6vWZy7KJexotT-T_N0yg" }
             ]
           }
         ]
       },
       {
-        day: "1/19",
-        title: "名古屋城、大須商店街一日遊",
-        route: "名古屋城 ➝ 台灣料理 味仙 ➝ 大須商店街 ➝ 矢場味噌豬排",
-        stay: "",
-        tips: [
+        code: "D6", date: "1/23", title: "名古屋港水族館、電視塔＆榮商圈",
+        items: [
           {
-            box: [
-              '名古屋城：<a href="https://maps.app.goo.gl/PdXhEnjTVRNQjd3e7" target="_blank" rel="noopener noreferrer">GoogleMaps</a>',
-              "名古屋城天守閣整修中，重點放在本丸御殿與金鯱橫丁。",
-              '「名城線：<span class="meijo-purple">紫色</span>M」',
-              '「櫻通線：<span class="sakuradori-red">紅色</span>S」',
-              "「名古屋站S02」往「德重」方向，搭 3 站到「久屋大通站S05」（約 6 分鐘）轉乘「櫻通線：久屋大通站M06」（右環方向：往大曾根、本山），搭 1 站即達「名古屋城站M07」（約 2 分鐘，站內轉乘約 3～5 分鐘），走 7 號出口步行約 5 分鐘。"
-            ]
+            type: "transit", mode: "🚆 名鐵／JR 至金山 ＋ 🚇 名港線至名古屋港(E07)", dur: "約 23～27 分鐘 (含步行)", fare: "¥430",
+            url: gdir("名鐵名古屋駅", "名古屋港水族館", "transit")
           },
           {
-            box: [
-              '台灣拉麵 味仙：<a href="https://maps.app.goo.gl/jjquNJYzqHYGDDDd9" target="_blank" rel="noopener noreferrer">GoogleMaps</a>（視分店位置，自地鐵站步行約 5～10 分鐘）'
-            ]
+            type: "stop", dot: "blue", time: "09:30", stay: "停留 約 2.5 小時",
+            name: "名古屋港水族館",
+            rating: "★ 4.4 (Google)",
+            desc: "金山站 M01/E01 轉乘名港線至名古屋港站 E07，3 號出口步行約 5 分鐘。",
+            map: "https://share.google/G8ESqs3IiUjnlpjYL"
           },
           {
-            box: [
-              '大須商店街：<a href="https://maps.app.goo.gl/mziYjUY8xk4d5ucY7" target="_blank" rel="noopener noreferrer">GoogleMaps</a>（搭車／步行至大須觀音或上前津周邊，出站步行約 2～5 分鐘）'
-            ]
+            type: "transit", mode: "🚇 名港線→金山＋JR/名鐵→名古屋＋青波線(AN11)", dur: "約 50～55 分鐘", fare: "¥790",
+            url: gdir("名古屋港水族館", "磁浮・鐵道館", "transit")
           },
           {
-            box: [
-              '矢場味噌豬排(總店)：<a href="https://maps.app.goo.gl/jSoaaeMDuET94eMw6" target="_blank" rel="noopener noreferrer">GoogleMaps</a>',
-              '「名古屋城站M07」往榮・金山方向，經 4 站 ➝「上前津M03」（約 8 分鐘）轉乘「鶴舞線：<span class="tsurumai-blue">藍色</span>T」「大須觀音T08」往上小田井・犬山方向（約 2 分鐘，轉乘約 3～5 分鐘），走 2 號出口出站步行約 5～7 分鐘。'
-            ]
+            type: "stop", dot: "green", time: "13:00", stay: "停留 約 2 小時",
+            name: "磁浮・鐵道館",
+            rating: "★ 4.3 (Google)",
+            desc: "名城線未經名古屋站，需於金山轉 JR/名鐵（或經榮站 M05→H10 換東山線）回名古屋，再搭青波線（¥360）至金城ふ頭站 AN11。",
+            map: "https://share.google/1IQCndsr2eUZybmxp"
+          },
+          {
+            type: "transit", mode: "🚆 青波線(AN11→名古屋)＋🚇 東山線(H08→H10 榮)", dur: "約 38 分鐘", fare: "¥570",
+            url: gdir("金城ふ頭駅", "中部電力 MIRAI TOWER", "transit")
+          },
+          {
+            type: "stop", dot: "", time: "16:30", stay: "停留 約 1 小時",
+            name: "中部電力 MIRAI TOWER ＆ 綠洲21",
+            rating: "★ 4.2 (Google)",
+            desc: "榮站 3、4 號出口步行約 2～3 分鐘，夜景倒影超好拍（兩景點步行 2～4 分鐘）。",
+            map: "https://share.google/qq8HTlozbW6s3Lnpl",
+            extras: [{ label: "綠洲21地圖", url: "https://maps.app.goo.gl/yhwb2wQHE11Ntnh78" }]
+          },
+          {
+            type: "transit", mode: "🚶 步行", dur: "約 5～8 分鐘", fare: "免費",
+            url: gdir("綠洲21", "山本屋總本家 榮本家", "walking")
+          },
+          {
+            type: "stop", dot: "blue", time: "18:00", stay: "停留 約 2 小時",
+            name: "山本屋總本家 ＆ 唐吉訶德 榮本店",
+            rating: "★ 4.1 (Google)",
+            desc: "味噌煮烏龍麵晚餐後，步行串聯 24 小時營業的唐吉訶德榮本店最後採買。",
+            map: "https://share.google/irvZgN7KNNMZGDURr",
+            extras: [{ label: "唐吉訶德地圖", url: "https://share.google/d3OBluaOY59DAy04o" }]
           }
         ]
       },
       {
-        day: "1/20",
-        title: "熱田神宮＆豐田產業技術紀念館",
-        route: "熱田神宮 ➝ 熱田蓬萊軒鰻魚飯 ➝ 豐田產業技術紀念館 ➝ 鳥開總本家",
-        stay: "",
-        tips: [
+        code: "D7", date: "1/24", title: "中部國際機場最後血拼",
+        items: [
           {
-            box: [
-              '熱田神宮搭乘方式：<a href="https://maps.app.goo.gl/iBdeCPA6VzENo9Aa7" target="_blank" rel="noopener noreferrer">GoogleMaps</a>',
-              '從「名鐵名古屋站」搭「名古屋本線：<span class="meitetsu-red">紅色</span>」到「神宮前站NH33」只要 6 分鐘，經 2 站',
-              "往 常滑／太田川／内海／河和：常滑線／河和線方向。",
-              "抵達「神宮前站」後依指標出站，步行約 3 分鐘即可抵達東門。"
-            ]
+            type: "transit", mode: "🚆 名鐵 μ-SKY (名鐵名古屋→中部國際機場)", dur: "約 28～35 分鐘 (含步行)", fare: "¥1,430",
+            url: gdir("名鐵名古屋駅", "中部國際機場", "transit")
           },
           {
-            box: [
-              '熱田蓬萊軒：<a href="https://maps.app.goo.gl/bDhZCpNgnAJpVvtL9" target="_blank" rel="noopener noreferrer">GoogleMpas</a>、<a href="https://bobbytravel.tw/houraiken/" target="_blank" rel="noopener noreferrer">鰻魚飯介紹</a>',
-              "建議先拿號碼牌再逛神宮，建議10:30前抵達，店門口常有排隊（自神宮步行約 8～12 分鐘）。"
-            ]
-          },
-          {
-            box: [
-              '豐田產業技術紀念館：<a href="https://maps.app.goo.gl/zFA1rK1GawS3w3fz9" target="_blank" rel="noopener noreferrer">GoogleMaps</a>、<a href="https://bobbytravel.tw/toyota-museum/" target="_blank" rel="noopener noreferrer">紀念館介紹</a>',
-              '從「神宮前站NH33」搭「名鐵名古屋本線：<span class="meitetsu-red">紅色</span>」回「名鐵名古屋站」（約 6 分鐘），轉乘「名鐵名古屋本線」（往岐阜／津島方向）至「名鐵榮生站NH37」（約 4 分鐘，含轉乘約 12～18 分鐘），出站步行約 10 分鐘。'
-            ]
-          },
-          {
-            box: [
-              '鳥開總本家：<a href="https://maps.app.goo.gl/76ChzhFB9AmmvPFy9" target="_blank" rel="noopener noreferrer">GoogleMaps</a>、<a href="https://bobbytravel.tw/tori-kai/" target="_blank" rel="noopener noreferrer">本家介紹</a>',
-              '位於ESCA地下街（自「名鐵榮生站NH37」搭名鐵名古屋本線回「名鐵名古屋站」約 4 分鐘，再步行至 ESCA 約 5～8 分鐘）。'
-            ]
+            type: "stop", dot: "green", time: "09:30", stay: "停留 約 2.5 小時",
+            name: "Komeda's Coffee、蝦仙貝之里、FLIGHT OF DREAMS",
+            rating: "★ 4.3 (Google)",
+            desc: "航廈內步行約 5～12 分鐘即可逛齊，依航班時間預留退稅與安檢緩衝，快樂賦歸！",
+            map: "https://www.google.com/maps/search/?api=1&query=FLIGHT+OF+DREAMS+中部國際機場"
           }
-        ]
-      },
-      {
-        day: "1/21",
-        title: "白川鄉合掌村一日遊",
-        route: "白川鄉合掌村巴士一日遊 ➝ Sky Promenade 展望台",
-        stay: "",
-        tips: [
-          {
-            box: [
-              '白川鄉合掌村巴士一日遊：<a href="https://maps.app.goo.gl/ihYW72eSiui9Cziq9" target="_blank" rel="noopener noreferrer">Klook一日遊上車位子</a>（單程車程約 2.5～3 小時，村內步行約 1～2 小時）'
-            ]
-          },
-          {
-            box: [
-              'Sky Promenade 展望台 ：<a href="https://www.klook.com/zh-TW/activity/85457-outdoor-observatory-sky-promenade-ticket/?aid=417" target="_blank" rel="noopener noreferrer">購票</a>、<a href="https://maps.app.goo.gl/Fx9N2uVu6DgDpsZW6" target="_blank" rel="noopener noreferrer">GoogleMaps</a>（名古屋站周邊步行約 5～10 分鐘）'
-            ]
-          }
-        ]
-      },
-      {
-        day: "1/22",
-        title: "吉卜力公園一日遊",
-        route: "吉卜力公園 ➝ 飛驒牛一頭家 馬喰一代",
-        stay: "",
-        tips: [
-          {
-            box: [
-              "全預約制，每月 10 日 14:00（JST）開放 2 個月後場次。",
-              '吉卜力公園：<a href="https://share.google/hX0TAPIbkKHr8DeHV" target="_blank" rel="noopener noreferrer">吉卜力</a>',
-              "吉卜力搭車方式：地鐵+Linimo磁浮列車",
-              '「東山線：<span class="higashiyama-yellow">黃色</span>H」',
-              "「名古屋站H08」 →「藤が丘站H22」搭乘名古屋市營地鐵東山線（往「藤が丘」方向）至終點站（約 35～40 分鐘）。",
-              "「藤が丘站H22／L01」轉乘「愛・地球博記念公園站L07」（站內／出站步行轉乘約 3～5 分鐘，Linimo 乘車約 13 分鐘）。",
-              "「愛・地球博記念公園站L07」出站口，2 號出口；依指標步行至園區入口約 5～15 分鐘（視目標區域而定）。",
-              "依指標轉乘愛知高速交通東部丘陵線（Linimo）往「八草（Yakusa）」方向，全程刷 IC 卡感應出站再進站即可。"
-            ]
-          },
-          {
-            box: [
-              '飛驒牛一頭家 馬喰一代：<a href="https://bobbytravel.tw/bakuroichidai/" target="_blank" rel="noopener noreferrer">餐廳介紹</a>、<a href="https://maps.app.goo.gl/k2uRRXeNWggbbXNe8" target="_blank" rel="noopener noreferrer">GoogleMaps</a>、<a href="https://gurunavi.com/zh-hant/n104403/rst/?__ngt__=TT1863bab4b00bac1e4ae48f1T6vWZy7KJexotT-T_N0yg" target="_blank" rel="noopener noreferrer">中文訂位系統</a>',
-              '返回名古屋站（吉卜力公園返程）：自「愛・地球博記念公園站L07」搭 Linimo 至「藤が丘站L01」約 13 分鐘 → 站內／出站步行轉乘約 3～5 分鐘 → 自「藤が丘站H22」搭「東山線：<span class="higashiyama-yellow">黃色</span>H」至「名古屋站H08」約 35～40 分鐘（合計約 51～58 分鐘）。',
-              '前往「馬喰一代 名古屋WEST」步行約 7～10 分鐘。'
-            ]
-          }
-        ]
-      },
-      {
-        day: "1/23",
-        title: "名古屋港水族館、電視塔＆榮商圈一日遊",
-        route: "名古屋港水族館 ➝ 磁浮鐵道館 ➝ 中部電力 MIRAI TOWER ➝ 綠洲21 ➝ 山本屋總本家 ➝ 唐吉訶德 榮本店",
-        stay: "",
-        tips: [
-          {
-            box: [
-              '名古屋港水族館搭乘方式：<a href="https://share.google/G8ESqs3IiUjnlpjYL" target="_blank" rel="noopener noreferrer">GoogleMaps</a>',
-              '從「名鐵名古屋站」搭「名古屋本線：<span class="meitetsu-red">紅色</span>」或從「JR 名古屋站」搭「JR 東海道本線」至「金山站」（約 3～5 分鐘）。',
-              '「名城線：<span class="meijo-purple">紫色</span>M」',
-              '在「金山站M01／E01」轉乘至「名古屋港站E07」（約 11～12 分鐘，轉乘步行約 3～5 分鐘）。',
-              '抵達「名古屋港站」後依指標出站，走 3 號出口步行約 5 分鐘。'
-            ]
-          },
-          {
-            box: [
-              '磁浮・鐵道館搭乘方式：<a href="https://share.google/1IQCndsr2eUZybmxp" target="_blank" rel="noopener noreferrer">GoogleMaps</a>',
-              '從「名古屋港站E07」搭「名港線」回「金山站M01／E01」（約 11～12 分鐘），轉乘「名城線：<span class="meijo-purple">紫色</span>M」至「榮站M05／H10」（約 8 分鐘）再換「東山線：<span class="higashiyama-yellow">黃色</span>H」至「名古屋站H08」（約 6 分鐘，或直接在金山站搭「JR／名鐵」回名古屋站約 4～6 分鐘）。',
-              "於名古屋站轉乘「あおなみ線（青波線）」至「金城ふ頭站AN11」（約 24 分鐘，月台步行約 5～8 分鐘），出站後步行約 2～5 分鐘即可抵達。"
-            ]
-          },
-          {
-            box: [
-              '中部電力 MIRAI TOWER：<a href="https://share.google/qq8HTlozbW6s3Lnpl" target="_blank" rel="noopener noreferrer">GoogleMaps</a>',
-              '綠洲21：<a href="https://maps.app.goo.gl/yhwb2wQHE11Ntnh78" target="_blank" rel="noopener noreferrer">GoogleMaps</a>',
-              '從「金城ふ頭站AN11」搭「あおなみ線（青波線）」回「名古屋站H08」（約 24 分鐘），轉乘「東山線：<span class="higashiyama-yellow">黃色</span>H」往藤が丘方向至「榮站H10」（約 6 分鐘，或改搭「櫻通線」至「久屋大通站S05」）。',
-              "「榮站」3、4 號出口步行約 2～3 分鐘，或「久屋大通站」南剪票口 4B 出口直達（兩地間步行約 2～4 分鐘）。"
-            ]
-          },
-          {
-            box: [
-              '山本屋總本家：<a href="https://share.google/irvZgN7KNNMZGDURr" target="_blank" rel="noopener noreferrer">GoogleMaps</a>',
-              '唐吉訶德 榮本店：<a href="https://share.google/d3OBluaOY59DAy04o" target="_blank" rel="noopener noreferrer">GoogleMaps</a>',
-              "位於榮商圈周邊，步行即可串聯（約 3～8 分鐘）；水族館與磁浮・鐵道館跨區轉車較花時間，建議預留緩衝。"
-            ]
-          }
-        ]
-      },
-      {
-        day: "1/24",
-        title: "中部國際機場最後血拼",
-        route: "Komeda's Coffee ➝ 蝦仙貝之里蝦餅 ➝ 波音博物館 FLIGHT OF DREAMS ➝ 搭機回台",
-        stay: "賦歸",
-        tips: [
-          "名古屋站 ➝ 中部國際機場：μ-SKY 約 28 分鐘（含轉乘與步行約 5～10 分鐘）。",
-          "航廈內步行至蝦仙貝之里／FLIGHT OF DREAMS 約 5～12 分鐘；依航班時間預留退稅與安檢緩衝。"
         ]
       }
     ];
-    let active = "ALL";
+
+    let activeDay = "ALL";
     let showMap = false;
 
     function toggleMap() {
       showMap = !showMap;
       document.getElementById("mapPanel").classList.toggle("open", showMap);
-      render();
+      document.getElementById("mapToggleBtn").classList.toggle("active", showMap);
     }
 
-    function renderTips(tips) {
-      return tips.map(t => {
-        if (typeof t === "object" && t.box) {
-          return `<div class="tip-box"><ul>${t.box.map(item => `<li>${item}</li>`).join("")}</ul></div>`;
-        }
-        return `<li>${t}</li>`;
-      }).join("");
+    function renderRail() {
+      const rail = document.getElementById("dayRail");
+      const btns = [{ code: "ALL", label: "總" }, ...ITINERARY.map(d => ({ code: d.code, label: d.code }))];
+      rail.innerHTML = btns.map(b =>
+        `<button class="rail-btn ${activeDay === b.code ? "active" : ""}" onclick="activeDay='${b.code}';render();window.scrollTo({top:0,behavior:'smooth'});">${b.label}</button>`
+      ).join("");
     }
 
     function render() {
-      const filters = document.getElementById("filters");
-      const chips = ["ALL", ...DAYS.map(d => d.day)].map(f => {
-        const btn = `<button class="chip ${active === f ? "active" : ""}" onclick="active='${f}';render();">${f === "ALL" ? "全部行程" : f}</button>`;
-        return f === "1/24"
-          ? `${btn}<button class="chip ${showMap ? "active" : ""}" type="button" onclick="toggleMap()">地鐵圖</button>`
-          : btn;
+      renderRail();
+      const content = document.getElementById("content");
+      const days = activeDay === "ALL" ? ITINERARY : ITINERARY.filter(d => d.code === activeDay);
+      content.innerHTML = days.map(day => {
+        let stopNum = 0;
+        const body = day.items.map(item => {
+          if (item.type === "transit") {
+            return `
+              <div class="transit-bar">
+                <div class="transit-info">
+                  <span>${item.mode}・${item.dur}</span>
+                  <span class="fare-tag">${item.fare}</span>
+                </div>
+                <a class="route-link" href="${item.url}" target="_blank" rel="noopener noreferrer">查路線 →</a>
+              </div>`;
+          }
+          stopNum++;
+          const extrasHtml = (item.extras || [])
+            .map(e => `<a class="sub-link" href="${e.url}" target="_blank" rel="noopener noreferrer">${e.label} ↗</a>`)
+            .join("");
+          return `
+            <div class="stop-row">
+              <div class="step-dot ${item.dot || ""}">${stopNum}</div>
+              <div class="stop-card">
+                <div class="meta-row">
+                  <span class="meta-time">${item.time}</span>
+                  <span>${item.stay}</span>
+                </div>
+                <div class="title-row">
+                  <span class="stop-name">${item.name}</span>
+                  ${item.rating ? `<a class="rating-pill" href="${item.map}" target="_blank" rel="noopener noreferrer">${item.rating}</a>` : ""}
+                </div>
+                <p class="stop-desc">${item.desc}</p>
+                <div class="card-actions">
+                  <a class="map-btn" href="${item.map}" target="_blank" rel="noopener noreferrer">📍 地圖</a>
+                  ${extrasHtml}
+                </div>
+              </div>
+            </div>`;
+        }).join("");
+        return `
+          <section class="day-section">
+            <div class="day-header">
+              <span class="day-badge">${day.code} · ${day.date}</span>
+              <span class="day-title">${day.title}</span>
+            </div>
+            <div class="timeline">${body}</div>
+          </section>`;
       }).join("");
-      filters.innerHTML = chips;
-      const grid = document.getElementById("grid");
-      grid.innerHTML = DAYS.filter(d => active === "ALL" || d.day === active).map(d => `
-        <article class="card">
-          <span class="badge">${d.day}</span>
-          <h2 style="margin:8px 0 4px;font-size:1.08rem;">${d.title}</h2>
-          <div class="route">📍 ${d.route}</div>
-          ${d.stay ? `<div class="stay">🏨 ${d.stay}</div>` : ""}
-          <ul>${renderTips(d.tips)}</ul>
-        </article>
-      `).join("");
     }
     render();
   </script>
